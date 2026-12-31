@@ -1,0 +1,18 @@
+{
+ "name": "三人卓",
+ "short_name": "三人卓",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#c4291a",
+ "theme_color": "#c4291a",
+ "icons": [
+  {
+   "src": "icon.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}
