@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>三人卓</title>
-<meta name="claude:search" content="3人用のボードゲーム集。各自のスマホを部屋番号でつないで遊ぶ、協力3本と対戦3本のパーティーゲームアプリ。トリックテイキング、ブラフ、チキンレースなど。赤い表紙と、ゲームごとに色の違う帯が並ぶ見た目。">
+<meta name="claude:search" content="3人用のボードゲーム集。各自のスマホを部屋番号でつないで遊べ、足りない席はCPUが入る。効果音と、さわって覚えるチュートリアル付き。協力3本と対戦3本のパーティーゲームアプリ。トリックテイキング、ブラフ、チキンレースなど。赤い表紙と、ゲームごとに色の違う帯が並ぶ見た目。">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#c4291a">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
@@ -27,7 +27,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--a);outline-offs
 .cactus{--g:#f3a988;--i:#351208;--a:#0d5e47;--ai:#fff;--p:#3512081c}
 .brow{--g:#9ad4ea;--i:#0b2b3b;--a:#cc1c57;--ai:#fff;--p:#0b2b3b1c}
 .dive{--g:#05545c;--i:#fff;--a:#ffcb52;--ai:#332000;--p:#ffffff22}
-dialog{border:0;border-radius:18px;padding:22px;max-width:min(92vw,480px);max-height:84vh;background:#fff;color:#1d1512;--p:#0001}
+dialog{border:0;border-radius:18px;padding:22px;max-width:min(92vw,480px);max-height:84vh;background:#fff;color:#1d1512;--p:#0001;--a:#c4291a;--ai:#fff}
 dialog::backdrop{background:#000a}dialog li{margin:6px 0}dialog ul{padding-left:1.2em;margin:12px 0}
 #toast{position:fixed;left:16px;right:16px;top:14px;margin:auto;max-width:480px;background:#1d1512;color:#fff;border-radius:12px;padding:12px 16px;font-weight:700;opacity:0;transform:translateY(-20px);transition:.2s;pointer-events:none;z-index:9}
 #toast.on{opacity:1;transform:none}
@@ -42,7 +42,7 @@ label{font-weight:700;display:grid;gap:4px}
 .band svg{width:96px;height:80px}.band b{display:block;font:400 22px/1.2 'Dela Gothic One',sans-serif}
 .code{font-size:72px;letter-spacing:.08em}
 /* 席 */
-.top{display:flex;justify-content:space-between;align-items:center;gap:8px}.top h2{font-size:22px}.top button{padding:6px 12px;font-size:14px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}.top h2{font-size:clamp(16px,4.9vw,22px)}.top>.row{flex:none;gap:6px}.top button{padding:6px 10px;font-size:14px;white-space:nowrap}
 .seats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .seat{background:var(--p);border-radius:12px;padding:8px 10px;font-size:14px;line-height:1.35}
 .seat.now{background:var(--a);color:var(--ai)}.seat b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:16px}.seat.off{opacity:.5}
@@ -68,6 +68,14 @@ label{font-weight:700;display:grid;gap:4px}
 .room.h{background:#e8513a;color:#fff}.room.r{background:#ffcb52;color:#332000}
 .disc{width:58px;height:58px;padding:0;border-radius:50%;display:inline-grid;place-items:center;background:#7c3a22;border:4px solid #5a2512;min-height:0}
 .disc svg{width:44px;height:44px}.disc.open{background:#fff4e6}.disc.sel{outline:4px solid var(--a)}
+.coach{position:sticky;top:0;z-index:6;background:#fff;color:#1d1512;--p:#0001;--a:#1d1512;--ai:#fff;border-bottom:4px solid #1d1512}
+.coach>div{max-width:560px;margin:auto;padding:10px 16px;display:grid;grid-template-columns:62px minmax(0,1fr);gap:8px 12px;align-items:center}.coach svg:first-child{width:62px;height:52px;background:var(--g);border-radius:12px;padding:4px}
+.coach p{font-weight:700;line-height:1.5;min-height:72px;display:flow-root;align-content:center}.coach .bar,.coach .row{grid-column:1/-1}.bar{height:6px;border-radius:3px;background:#0002;overflow:hidden}.bar i{display:block;height:100%;background:#1d1512}
+.tut .dock{z-index:4}.hl{position:relative;z-index:5;outline:4px solid #fff!important;outline-offset:3px;border-radius:14px;box-shadow:0 0 0 7px #1d1512,0 0 0 200vmax #0007!important;animation:hl 1s infinite alternate}@keyframes hl{to{outline-offset:7px}}
+.tapme::after{content:'';position:absolute;z-index:6;right:-6px;bottom:-30px;width:44px;height:44px;pointer-events:none;animation:pt .6s infinite alternate;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cpath d='M14 4q5-4 8 1v13l12 4q6 3 4 9l-3 11H17L6 28q-1-6 5-4l3 3z' fill='%23fff' stroke='%231d1512' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat}.dock .tapme::after{bottom:-10px}@keyframes pt{to{transform:translate(-3px,-9px)}}
+.ic{width:46px;padding:8px!important;display:grid;place-items:center;flex:none}.ic svg{width:24px;height:24px}
+.rule{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:center;margin:14px 0}.rule svg{width:96px;height:80px;border-radius:14px;background:var(--g);padding:6px}
+.say{background:#fff;color:#2b1700;border-radius:14px;padding:8px 12px;font-weight:700;display:inline-block}
 .log{font-size:14px;display:grid;gap:2px}
 </style>
 </head>
@@ -103,7 +111,7 @@ ENG.crew = {
     const hands = seats3.map(p => deck.splice(0, p === extra ? 14 : 13).sort((x, y) => cardOrd(x) - cardOrd(y)));
     const cap = hands.findIndex(h => h.includes('z4'));
     const tasks = shuffle(col.slice()).slice(0, L.n).map((c, i) => ({ c, o: i < L.ord ? i + 1 : (L.last && i === L.n - 1 ? 99 : 50), p: null, d: 0 }));
-    return { lv, hands, cap, tasks, phase: 'pick', turn: cap, comm: [null, null, null], trick: [], last: null, tno: 0, why: '', tries: prev && prev.lv === lv ? prev.tries + 1 : 1 };
+    return { lv, hands, cap, tasks, phase: 'pick', turn: cap, comm: [null, null, null], trick: [], last: null, tno: 0, seen: [], vd: ['', '', ''], why: '', tries: prev && prev.lv === lv ? prev.tries + 1 : 1 };
   },
   act(g, p, a) {
     if (g.phase === 'win' || g.phase === 'lose') {
@@ -134,7 +142,8 @@ ENG.crew = {
       if (!h.includes(a.c)) return 'そのカードは持っていません';
       const lead = g.trick[0] && g.trick[0].c[0];
       if (lead && a.c[0] !== lead && h.some(c => c[0] === lead)) return '最初に出た色を持っているときは、その色を出します';
-      h.splice(h.indexOf(a.c), 1); g.trick.push({ p, c: a.c });
+      h.splice(h.indexOf(a.c), 1); g.trick.push({ p, c: a.c }); g.seen.push(a.c);
+      if (lead && a.c[0] !== lead && !g.vd[p].includes(lead)) g.vd[p] += lead;
       if (g.trick.length < N) { g.turn = (p + 1) % N; return; }
       const suit = g.trick.some(x => x.c[0] === 'z') ? 'z' : g.trick[0].c[0];
       const w = g.trick.filter(x => x.c[0] === suit).sort((x, y) => y.c[1] - x.c[1])[0].p;
@@ -151,7 +160,7 @@ ENG.crew = {
     return 'できない操作です';
   },
   view(g, p) {
-    const { hands, ...r } = g;
+    const { hands, seen, vd, bots, ...r } = g;
     return { ...r, hand: hands[p], cnt: hands.map(h => h.length), from: LEVELS[g.lv - 1].from, max: LEVELS.length };
   },
   over: g => g.phase === 'win' || g.phase === 'lose'
@@ -161,7 +170,7 @@ ENG.crew = {
 ENG.stars = {
   init() {
     let id = 0; const deck = [];
-    for (let c = 0; c < 5; c++) [1, 1, 1, 2, 2, 3, 3, 4, 4, 5].forEach(n => deck.push({ c, n, kc: 0, kn: 0, id: 0 }));
+    for (let c = 0; c < 5; c++) [1, 1, 1, 2, 2, 3, 3, 4, 4, 5].forEach(n => deck.push({ c, n, kc: 0, kn: 0, xc: [], xn: [], id: 0 }));
     shuffle(deck).forEach(x => x.id = ++id);
     return { hands: seats3.map(() => deck.splice(0, 5)), deck, hint: 8, miss: 3, pile: [0, 0, 0, 0, 0], disc: [], turn: rnd(N), fin: null, log: [], phase: 'play' };
   },
@@ -175,8 +184,8 @@ ENG.stars = {
       if (a.to === p || !g.hands[a.to] || !['c', 'n'].includes(a.k)) return 'ヒントを出す相手を選んでください';
       const hit = g.hands[a.to].filter(x => x[a.k] === a.v);
       if (!hit.length) return '当てはまるカードがありません';
-      hit.forEach(x => x['k' + a.k] = 1); g.hint--;
-      ev = { p, t: 'hint', to: a.to, k: a.k, v: a.v, m: hit.length };
+      g.hands[a.to].forEach(x => { if (hit.includes(x)) x['k' + a.k] = 1; else if (!x['x' + a.k].includes(a.v)) x['x' + a.k].push(a.v); }); g.hint--;
+      ev = { p, t: 'hint', to: a.to, k: a.k, v: a.v, m: hit.length, ids: hit.map(x => x.id) };
     } else if (a.t === 'play' || a.t === 'toss') {
       const i = g.hands[p].findIndex(x => x.id === a.id); if (i < 0) return 'カードを選んでください';
       if (a.t === 'toss' && g.hint >= 8) return 'ヒントが満タンなので捨てられません';
@@ -193,25 +202,49 @@ ENG.stars = {
   },
   view(g, p) {
     return { hint: g.hint, miss: g.miss, pile: g.pile, disc: g.disc, turn: g.turn, fin: g.fin, log: g.log, phase: g.phase, deck: g.deck.length, score: sum(g.pile),
-      hands: g.hands.map((h, q) => h.map(x => q === p && g.phase === 'play' ? { id: x.id, c: x.kc ? x.c : null, n: x.kn ? x.n : null } : x)) };
+      hands: g.hands.map((h, q) => h.map(x => q === p && g.phase === 'play' ? { id: x.id, c: x.kc ? x.c : null, n: x.kn ? x.n : null, xc: x.xc, xn: x.xn } : x)) };
   },
   over: g => g.phase === 'over'
 };
 
 // ---------- だいたいメーター（数字を言葉でたとえる協力） ----------
+// お題: [題, 小さい側, 大きい側, CPUが使うたとえ（小→大の8段階）]
 const TOPICS = [
-  ['冷蔵庫に入っていてうれしいもの', 'うれしくない', '最高'], ['無人島に持っていきたいもの', 'いらない', '絶対いる'], ['朝起きたら部屋にいたら怖いもの', '怖くない', '絶叫'],
-  ['コンビニで買えるもののぜいたく度', 'つつましい', 'ごほうび'], ['宇宙人に自慢したい地球のもの', '自慢できない', '鼻高々'], ['お正月っぽいもの', 'ぽくない', 'これぞ正月'],
-  ['100万円もらってもやりたくないこと', 'むしろやる', '絶対いや'], ['強そうな生き物', '弱そう', '最強'], ['もらって困るおみやげ', 'うれしい', '困り果てる'],
-  ['カレーに入っていて許せる具', '許せない', '大歓迎'], ['なりたい動物', '遠慮する', '今すぐなりたい'], ['大きな音がするもの', '静か', '爆音'],
-  ['ゲームのラスボスにふさわしいもの', '雑魚', '魔王級'], ['初デートで行く場所', 'なし', '完璧'], ['一口目がいちばんおいしい食べ物', 'ふつう', '一口目が命'],
-  ['捨てられないもの', 'すぐ捨てる', '一生とっておく'], ['子どものころ信じていたこと', '疑ってた', '本気で信じてた'], ['夏を感じるもの', '感じない', '真夏'],
-  ['タイムマシンで見に行きたいもの', '興味なし', '何を置いても'], ['重いもの', '軽い', '超重い'], ['ヒーローの必殺技に向いた言葉', '弱そう', '世界を救う'],
-  ['校長先生が急に始めたら驚くこと', '驚かない', '伝説になる'], ['夜中に食べたくなるもの', 'ならない', '我慢できない'], ['速い乗り物・生き物', 'のろい', '光速'],
-  ['3人で行きたい旅行先', 'また今度', '今すぐ出発'], ['集めたら楽しそうなもの', '楽しくない', '沼'], ['やわらかいもの', 'カチカチ', 'ふわとろ'],
-  ['映画のタイトルになりそうな言葉', 'ならない', '大ヒット'], ['うらやましい特技', '別に', 'ゆずってほしい'], ['ロボットに任せたいこと', '自分でやる', '全部任せる'],
-  ['においが強いもの', '無臭', '強烈'], ['レースゲームのアイテムにほしいもの', 'いらない', '一発逆転'], ['言われてうれしい一言', 'ふつう', '一週間もつ'], ['冬にありがたいもの', '別に', '命綱']
-];
+  ['冷蔵庫に入っていてうれしいもの', 'うれしくない', '最高', '空の容器|使いかけのわさび|しなびたレタス|麦茶|たまご|プリン|高級アイス|特上の寿司'],
+  ['無人島に持っていきたいもの', 'いらない', '絶対いる', 'ネクタイ|テレビのリモコン|トランプ|日焼け止め|釣りざお|ロープ|ナイフ|大量の水'],
+  ['朝起きたら部屋にいたら怖いもの', '怖くない', '絶叫', '子ねこ|ハムスター|カエル|ハト|知らない人のくつ|大きなハチ|ヘビ|知らない人'],
+  ['コンビニで買えるもののぜいたく度', 'つつましい', 'ごほうび', 'うまい棒1本|もやし|おにぎり1個|カップ麺|からあげ|サンドイッチとコーヒー|高いアイス|いちばん高い弁当とスイーツ全部'],
+  ['宇宙人に自慢したい地球のもの', '自慢できない', '鼻高々', '満員電車|くつ下の片方|ティッシュ|自動販売機|おにぎり|花火|海|地球のごはん全部'],
+  ['お正月っぽいもの', 'ぽくない', 'これぞ正月', 'かき氷|扇風機|チョコレート|みかん|こたつ|凧あげ|お年玉|門松と鏡もち'],
+  ['100万円もらってもやりたくないこと', 'むしろやる', '絶対いや', '昼寝|皿洗い1回|早起き1週間|坊主頭にする|1か月スマホなし|バンジージャンプ|お化け屋敷に1人で泊まる|サメのいる海で泳ぐ'],
+  ['強そうな生き物', '弱そう', '最強', 'ミジンコ|金魚|うさぎ|柴犬|イノシシ|ゴリラ|ライオン|ティラノサウルス'],
+  ['もらって困るおみやげ', 'うれしい', '困り果てる', '人気のお菓子|おいしいお茶|キーホルダー|謎のペナント|サイズの合わないTシャツ|木彫りの大きなクマ|等身大の銅像|生きたワニ'],
+  ['カレーに入っていて許せる具', '許せない', '大歓迎', '消しゴム|あめ玉|いちご|こんにゃく|ちくわ|なす|にんじん|とろとろの牛肉'],
+  ['なりたい動物', '遠慮する', '今すぐなりたい', 'フナムシ|ハエ|ミミズ|ニワトリ|カメ|イルカ|ワシ|お金持ちの家のねこ'],
+  ['大きな音がするもの', '静か', '爆音', '綿ぼこり|えんぴつで書く音|冷蔵庫|話し声|掃除機|電車|花火大会|ロケットの発射'],
+  ['ゲームのラスボスにふさわしいもの', '雑魚', '魔王級', 'スライム|かかし|オオカミ|山賊|騎士団長|巨大なゴーレム|ドラゴン|世界を作った神'],
+  ['初デートで行く場所', 'なし', '完璧', '歯医者|ゴミ処理場|コインランドリー|ファミレス|ボウリング場|映画館|水族館|夜景のきれいなレストラン'],
+  ['一口目がいちばんおいしい食べ物', 'ふつう', '一口目が命', 'ガム|白湯|食パン|りんご|ポテトチップス|ラーメン|揚げたてのコロッケ|真夏のかき氷'],
+  ['捨てられないもの', 'すぐ捨てる', '一生とっておく', '鼻をかんだティッシュ|レシート|きれいな空き箱|古い雑誌|昔のゲーム機|友達からの手紙|卒業アルバム|家族の写真'],
+  ['子どものころ信じていたこと', '疑ってた', '本気で信じてた', '宿題は勝手に終わる|空は紙でできている|おもちゃは夜に動く|ツチノコがいる|種を飲むと芽が出る|雷様がへそを取る|月がついてくる|サンタクロース'],
+  ['夏を感じるもの', '感じない', '真夏', '雪だるま|こたつ|さくら|麦わら帽子|そうめん|風鈴|セミの声|海と入道雲とスイカ'],
+  ['タイムマシンで見に行きたいもの', '興味なし', '何を置いても', '昨日の夕飯|先週の天気|10年前の家|親の子ども時代|江戸の町|100年後の世界|ピラミッドの建設|生きている恐竜'],
+  ['重いもの', '軽い', '超重い', '羽|消しゴム|スマホ|スイカ|冷蔵庫|車|くじら|富士山'],
+  ['ヒーローの必殺技に向いた言葉', '弱そう', '世界を救う', 'そよかぜ|おじぎ|なっとう|ジャンプ|サンダー|ドラゴン|ギャラクシー|アルティメットビッグバン'],
+  ['校長先生が急に始めたら驚くこと', '驚かない', '伝説になる', '長い話|あいさつ|草むしり|手品|早口ラップ|ブレイクダンス|屋上からバンジー|変身して空を飛ぶ'],
+  ['夜中に食べたくなるもの', 'ならない', '我慢できない', 'セロリ|おかゆ|りんご|おにぎり|せんべい|アイス|ポテトチップス|豚骨ラーメン'],
+  ['速い乗り物・生き物', 'のろい', '光速', 'カタツムリ|カメ|人の早歩き|自転車|馬|新幹線|戦闘機|宇宙船'],
+  ['3人で行きたい旅行先', 'また今度', '今すぐ出発', '近所の駐車場|となり町|大きな公園|日帰り温泉|遊園地|北海道|ハワイ|宇宙旅行'],
+  ['集めたら楽しそうなもの', '楽しくない', '沼', '輪ゴム|レシート|石ころ|切手|スニーカー|フィギュア|トレーディングカード|本物の恐竜の化石'],
+  ['やわらかいもの', 'カチカチ', 'ふわとろ', 'ダイヤモンド|石|木の机|リンゴ|消しゴム|食パン|マシュマロ|できたてのわたあめ'],
+  ['映画のタイトルになりそうな言葉', 'ならない', '大ヒット', '取扱説明書|つまようじ|月曜日|雨の日|ひみつの手紙|最後の約束|星をつかまえた夜|世界が終わる前に'],
+  ['うらやましい特技', '別に', 'ゆずってほしい', '割りばしをきれいに割れる|まばたきが速い|早口言葉|字がきれい|料理が上手|楽器が弾ける|10か国語を話せる|空を飛べる'],
+  ['ロボットに任せたいこと', '自分でやる', '全部任せる', '好物を食べる|友達と遊ぶ|散歩|買い物|料理|皿洗い|トイレ掃除|面倒な書類全部'],
+  ['においが強いもの', '無臭', '強烈', '水|ガラス|紙|花|コーヒー|にんにく|納豆|くさやとシュールストレミング'],
+  ['レースゲームのアイテムにほしいもの', 'いらない', '一発逆転', 'ただの石|おにぎり|バナナの皮|けむり玉|小さな加速|追尾ミサイル|無敵バリア|1位の後ろへワープ'],
+  ['言われてうれしい一言', 'ふつう', '一週間もつ', 'あ、いたの|了解|おつかれ|ありがとう|センスいいね|君がいてよかった|一生の友達だよ|あなたは私のヒーローです'],
+  ['冬にありがたいもの', '別に', '命綱', 'うちわ|かき氷|くつ下|マフラー|肉まん|カイロ|こたつ|吹雪の山小屋の暖炉']
+].map(t => [t[0], t[1], t[2], t[3].split('|')]);
 ENG.meter = {
   deal(g) { const d = shuffle([...Array(100)].map((_, i) => i + 1)); g.hands = seats3.map(() => d.splice(0, g.lv).sort((x, y) => x - y)); g.pile = []; g.phase = 'play'; this.topic(g); },
   topic(g) { if (!g.bag.length) g.bag = shuffle(TOPICS.map((_, i) => i)); g.topic = g.bag.pop(); },
@@ -229,7 +262,7 @@ ENG.meter = {
     }
     return 'できない操作です';
   },
-  view(g, p) { const end = g.phase === 'over'; return { lv: g.lv, life: g.life, topic: TOPICS[g.topic], phase: g.phase, pile: g.pile, hand: g.hands[p], cnt: g.hands.map(h => h.length), rest: end ? g.hands : null }; },
+  view(g, p) { const end = g.phase === 'over'; return { lv: g.lv, life: g.life, topic: TOPICS[g.topic].slice(0, 3), clue: g.hands.map((h, q) => g.bots && g.bots[q] ? h.map(n => TOPICS[g.topic][3][Math.floor((n - 1) / 12.5)]) : null), phase: g.phase, pile: g.pile, hand: g.hands[p], cnt: g.hands.map(h => h.length), rest: end ? g.hands : null }; },
   over: g => g.phase === 'over' || g.phase === 'done'
 };
 
@@ -375,6 +408,121 @@ ENG.dive = {
   over: g => g.phase === 'over'
 };
 
+// ===== CPU =====  人間と同じ「見えている情報」だけで考える。pub は場に出たカードなど全員が見た記録
+const BOT = {}, pickOf = a => a[rnd(a.length)];
+const crewLegal = (h, tr) => { const l = tr[0] && tr[0].c[0], f = l ? h.filter(c => c[0] === l) : []; return f.length ? f : h; };
+const beats = (a, b) => a[0] === b[0] ? +a[1] > +b[1] : a[0] === 'z';
+// 先読みの中で全員に使わせる、ほどほどに賢い出し方
+function crewPolicy(g, p) {
+  const L = crewLegal(g.hands[p], g.trick), open = g.tasks.filter(t => !t.d), own = c => open.find(t => t.c === c), hi = L.slice().sort((a, b) => b[1] - a[1]);
+  if (!g.trick.length) {
+    const mine = open.filter(t => t.p === p);
+    for (const t of mine) { const s = hi.filter(c => c[0] === t.c[0] && (!own(c) || own(c).p === p)); if (s.length && Math.random() < .6) return s[0]; }
+    const safe = hi.filter(c => !own(c) || own(c).p === p); return Math.random() < .4 && safe.length ? safe[safe.length - 1] : pickOf(safe.length ? safe : L);
+  }
+  let top = g.trick[0]; for (const x of g.trick) if (beats(x.c, top.c)) top = x;
+  const want = g.trick.map(x => own(x.c)).find(Boolean), win = L.filter(c => beats(c, top.c)), lose = L.filter(c => !beats(c, top.c));
+  if (want && want.p === p && win.length) return win.sort((a, b) => b[1] - a[1])[0];
+  if (want && want.p !== p && lose.length) return pickOf(lose);
+  const give = lose.filter(c => own(c) && own(c).p === top.p); if (give.length) return give[0];
+  const safe = L.filter(c => !own(c) || (own(c).p === p && beats(c, top.c))); return pickOf(safe.length ? safe : L);
+}
+BOT.crew = (v, me, pub, ms = 90) => {
+  const h = v.hand;
+  if (v.phase === 'pick') {
+    if (v.turn !== me) return; let best = -1, bs = -99;
+    v.tasks.forEach((t, i) => { if (t.p !== null) return; const same = h.filter(c => c[0] === t.c[0]).map(c => +c[1]), n = +t.c[1], sc = (same.includes(n) ? n * 1.4 - 7 : same.length ? Math.max(...same) - n : -4) + h.filter(c => c[0] === 'z').length * .5; if (sc > bs) { bs = sc; best = i; } });
+    return { t: 'pick', i: best };
+  }
+  if (v.phase !== 'play') return;
+  if (!v.trick.length && !v.comm[me] && v.tno >= v.from) {
+    const kind = c => { const s = h.filter(x => x[0] === c[0]).map(x => +x[1]); return c[0] !== 'z' && (+c[1] === Math.max(...s) || +c[1] === Math.min(...s)); };
+    const open = v.tasks.filter(t => !t.d), c = open.filter(t => t.p !== me).map(t => t.c).find(c => h.includes(c) && kind(c))
+      || h.find(c => kind(c) && +c[1] >= 8 && open.some(t => t.p === me && t.c[0] === c[0]));
+    if (c) return { t: 'tell', c };
+  }
+  if (v.turn !== me) return;
+  const L = crewLegal(h, v.trick); if (L.length === 1) return { t: 'play', c: L[0] };
+  const known = [[], [], []]; v.comm.forEach((c, p) => { if (c && p !== me && !pub.seen.includes(c.c)) known[p].push(c.c); });
+  const pool = []; for (const s of 'abcd') for (let i = 1; i <= 9; i++) pool.push(s + i); for (let i = 1; i <= 4; i++) pool.push('z' + i);
+  const rest = pool.filter(c => !h.includes(c) && !pub.seen.includes(c) && !known.flat().includes(c));
+  const deal = () => {   // 見えないカードを、出せなかった色と矛盾しないように配ってみる
+    for (let k = 0; k < 12; k++) {
+      const hs = seats3.map(p => p === me ? h.slice() : known[p].slice()); let ok = true;
+      const cs = shuffle(rest.slice());
+      const o = seats3.filter(p => p !== me);
+      cs.sort((a, b) => o.filter(p => !pub.vd[p].includes(a[0])).length - o.filter(p => !pub.vd[p].includes(b[0])).length);
+      for (const c of cs) { let q = o.filter(p => hs[p].length < v.cnt[p]); const f = q.filter(p => !pub.vd[p].includes(c[0])); if (f.length) q = f; else if (k < 11) { ok = false; break; } hs[pickOf(q)].push(c); }
+      if (ok) return hs;
+    }
+  };
+  const sc = L.map(() => 0), end = Date.now() + ms; let n = 0;
+  while (n < 12 || (Date.now() < end && n < 400)) {
+    const hs = deal(); if (!hs) break; n++;
+    L.forEach((c, i) => {
+      const g = { ...v, hands: hs.map(x => x.slice()), tasks: v.tasks.map(t => ({ ...t })), trick: v.trick.slice(), seen: [], vd: ['', '', ''] };
+      ENG.crew.act(g, me, { t: 'play', c }); while (g.phase === 'play') ENG.crew.act(g, g.turn, { t: 'play', c: crewPolicy(g, g.turn) });
+      if (g.phase === 'win') sc[i]++; else sc[i] += g.tasks.filter(t => t.d === 1).length * .05;
+    });
+  }
+  return { t: 'play', c: L[sc.indexOf(Math.max(...sc))] };
+};
+BOT.stars = (v, me) => {
+  if (v.phase !== 'play' || v.turn !== me) return;
+  const NUM = [0, 3, 2, 2, 2, 1], left = [0, 1, 2, 3, 4].map(() => NUM.slice()), see = (c, n) => left[c][n]--;
+  v.disc.forEach(([c, n]) => see(c, n)); v.pile.forEach((k, c) => { for (let n = 1; n <= k; n++) see(c, n); }); v.hands.forEach((h, p) => p !== me && h.forEach(x => see(x.c, x.n)));
+  const can = (c, n) => v.pile[c] === n - 1, need = (c, n) => { if (v.pile[c] >= n) return false; for (let k = v.pile[c] + 1; k < n; k++) if (v.disc.filter(d => d[0] === c && d[1] === k).length >= NUM[k]) return false; return true; };
+  const info = v.hands[me].map(x => { let all = 0, ok = 0, use = 0; for (let c = 0; c < 5; c++) for (let n = 1; n <= 5; n++) { if ((x.c !== null && x.c !== c) || (x.n !== null && x.n !== n) || x.xc.includes(c) || x.xn.includes(n)) continue; const w = Math.max(0, left[c][n]); all += w; if (can(c, n)) ok += w; if (need(c, n)) use += w; } return { x, p: all ? ok / all : 0, u: all ? use / all : 0, t: x.c !== null || x.n !== null }; });
+  const sure = info.filter(i => i.p > .98)[0]; if (sure) return { t: 'play', id: sure.x.id };
+  // 1枚だけに付いたヒントは「出して」の合図とみなす
+  for (const e of v.log.slice(0, 2)) if (e.t === 'hint' && e.to === me && e.m === 1 && v.miss > 1) { const i = info.find(i => i.x.id === e.ids[0]); if (i && i.p > .05) return { t: 'play', id: i.x.id }; }
+  if (v.hint) {
+    let best = null, bs = 0; const told = v.hands.flatMap((h, p) => p === me ? [] : h.filter(x => (x.kc && x.kn)).map(x => x.c * 10 + x.n));
+    [1, 2].forEach(d => { const p = (me + d) % N; v.hands[p].forEach(x => {
+      if (!can(x.c, x.n) || (x.kc && x.kn) || told.includes(x.c * 10 + x.n)) return;
+      for (const k of ['c', 'n']) { if (x['k' + k]) continue; const m = v.hands[p].filter(y => y[k] === x[k]), bad = m.filter(y => !can(y.c, y.n) && !y.kc && !y.kn).length, full = k === 'c' ? x.kn : x.kc; const s = (m.length === 1 ? 5 : full ? 5 : 2 - bad) + (d === 1 ? .5 : 0) + (k === 'n' ? .1 : 0); if (s > bs) { bs = s; best = { t: 'hint', to: p, k, v: x[k] }; } }
+    }); });
+    if (best && bs >= (v.hint > 4 ? 1.5 : 2.5)) return best;
+    const nx = (me + 1) % N, old = v.hands[nx].find(x => !x.kc && !x.kn); if (old && old.n === 5 && v.pile.every(k => k < 4)) return { t: 'hint', to: nx, k: 'n', v: 5 };
+  }
+  if (v.fin !== null) { const g = info.slice().sort((a, b) => b.p - a.p)[0]; if (g && v.miss > 1 && g.p > .15) return { t: 'play', id: g.x.id }; }
+  if (v.hint < 8 && info.length) { const d = info.find(i => i.u < .02) || info.find(i => !i.t) || info.slice().sort((a, b) => a.u - b.u)[0]; return { t: 'toss', id: d.x.id }; }
+  if (v.hint) for (const d of [1, 2]) { const p = (me + d) % N, h = v.hands[p]; if (!h.length) continue; const x = h.find(x => x.n === 5 && !x.kn) || h.filter(x => !can(x.c, x.n))[0] || h[0]; return { t: 'hint', to: p, k: 'n', v: x.n }; }
+  return info.length ? { t: 'play', id: info.slice().sort((a, b) => b.p - a.p)[0].x.id } : undefined;
+};
+BOT.meter = () => undefined;   // CPUの札は、たとえを読んで人間が出す
+BOT.cactus = (v, me) => {
+  if (!v.left[me] || v.phase === 'res' || v.phase === 'over') return;
+  const f = v.hand.includes('f'), s = v.hand.includes('s');
+  if (v.phase === 'lay') return v.stack[me].length ? undefined : { t: 'put', k: s && (!f || Math.random() < .28) ? 's' : 'f' };
+  if (v.turn !== me) return;
+  if (v.phase === 'drop') return { t: 'drop', k: v.mine.includes('f') ? 'f' : 's' };
+  if (v.phase === 'open') { const q = seats3.filter(p => p !== me && v.stack[p].includes('?')); q.sort((a, b) => v.stack[a].length - v.stack[b].length + (Math.random() - .5) * 2); return { t: 'flip', to: q[0] }; }
+  const own = v.my.length, trap = v.my.includes('s'), lim = Math.min(v.total, own + Math.floor((v.total - own) * (.25 + Math.random() * .45)));
+  if (v.phase === 'turn') {
+    if (!v.hand.length || (trap ? Math.random() < .22 : own >= 2 && Math.random() < .55)) return { t: 'bid', n: trap ? 1 + rnd(Math.max(1, v.total - 1)) : Math.max(1, Math.min(lim, own + rnd(2))) };
+    return { t: 'put', k: s && !trap && (!f || Math.random() < .25) ? 's' : f ? 'f' : 's' };
+  }
+  if (trap ? v.bid < v.total - 2 && Math.random() < .25 : v.bid < lim) return { t: 'bid', n: v.bid + 1 };
+  return { t: 'pass' };
+};
+BOT.brow = (v, me) => {
+  if (v.phase !== 'bid' || v.turn !== me) return;
+  const see = v.card.filter((c, p) => c !== null && p !== me), d = fdeck(); see.forEach(c => { const i = d.indexOf(c); if (i >= 0) d.splice(i, 1); });
+  const T = []; for (let i = 0; i < 300; i++) { const a = rnd(d.length), c = [...see, d[a]]; if (c.includes('?')) { let b = rnd(d.length); if (b === a) b = (b + 1) % d.length; c.push(d[b]); } T.push(ENG.brow.total(c).total); }
+  const P = x => T.filter(t => t >= x).length / T.length;
+  if (v.cur && 1 - P(v.cur) > P(v.cur + 1) * (.8 + Math.random() * .4)) return { t: 'doubt' };
+  let n = v.cur + 1; const max = n + (v.cur ? rnd(6) : 40), q = .62 + Math.random() * .2; while (n < max && P(n + 1) > q) n++;
+  return { t: 'say', n: Math.min(200, n) };
+};
+BOT.dive = (v, me) => {
+  if (v.phase !== 'pick' || !v.inn[me] || v.mine) return;
+  const hz = v.path.filter(c => c.k === 'h').map(c => c.h), risk = hz.reduce((a, h) => a + 2 - v.gone.filter(x => x === h).length, 0) / Math.max(1, v.deck);
+  const m = sum(v.inn), left = sum(v.path.filter(c => c.k === 't').map(c => c.left)), rel = sum(v.path.filter(c => c.k === 'r' && !c.x).map(c => c.v));
+  const back = v.hold[me] + left / (m > 1 ? 1.5 : 1) + rel * (m > 1 ? .45 : 1), go = (1 - risk) * (v.hold[me] + left / 2 + rel * .3 + 5 / m + 2.5);
+  return { t: go * (.82 + Math.random() * .4) > back ? 'go' : 'back' };
+};
+
 </script>
 <script>
 {
@@ -395,8 +543,8 @@ const FIG = {
 const fig = k => `<svg viewBox="0 0 96 80" aria-hidden="true">${FIG[k]}</svg>`;
 const INFO = {
   crew: ['星間便', '協力・約5分×便', 'カードの勝ち負けを操って、荷物を正しい人に届ける', ['カードは4色の1〜9と、黒い流星1〜4。流星4を持つ人が船長で、最初に始めます。', '船長から順に、担当する荷物（カード）を1つずつ選びます。', '1人1枚ずつ出すのが1トリック。最初に出た色を持っていたら、必ずその色を出します。最初の色で一番大きい人が3枚を取り、次を始めます。流星は何色にも勝ちます。', '荷物のカードは、担当した本人が取れば配達成功。別の人が取ったら失敗です。', '「1番目」などの札は届ける順番、「最後」は一番最後に届ける荷物です。', '手札の話は禁止。代わりに1便に1回、トリックの合間に、自分の色カードを1枚「その色で最大・最小・唯一」として見せられます。']],
-  stars: ['星座づくり', '協力・約20分', '自分の手札だけ見えない。ヒントを出し合って星を並べる', ['5色の星を、色ごとに1から5まで順番に並べます。満点は25点。', '見えるのは仲間の手札だけ。自分のカードは、もらったヒントで推理します。', '番が来たら1つ選びます：ヒントを出す（残り回数を1使う）、カードを出す、カードを捨てる（ヒントが1回復）。', 'ヒントは「この色」か「この数字」。当てはまるカード全部に印が付きます。', '出せないカードを3回出すと、そこで終了。5を置くとヒントが1回復します。', '1は各色3枚、2・3・4は2枚、5は1枚だけです。', '山札がなくなったら、全員あと1回ずつで終了です。']],
-  meter: ['だいたいメーター', '協力・約10分', '秘密の数字を言葉でたとえて、小さい順に出す', ['1人ずつ、1〜100の秘密の数字を受け取ります。数字は言ってはいけません。', 'お題に沿って、自分の数字の大きさを言葉でたとえます。', '話し合って、一番小さいと思う人から「出す」を押します。', 'もっと小さい数字を持つ人がいたら、その枚数だけライフが減ります。', '1人1枚→2枚→3枚と増えて、3ステージ突破でクリア。突破するとライフが1戻ります（最大3）。']],
+  stars: ['星座づくり', '協力・約20分', '自分の手札だけ見えない。ヒントを出し合って星を並べる', ['5色の星を、色ごとに1から5まで順番に並べます。満点は25点。', '見えるのは仲間の手札だけ。自分のカードは、もらったヒントで推理します。', '番が来たら1つ選びます：ヒントを出す（残り回数を1使う）、カードを出す、カードを捨てる（ヒントが1回復）。', 'ヒントは「この色」か「この数字」。当てはまるカード全部に印が付きます。', '出せないカードを3回出すと、そこで終了。5を置くとヒントが1回復します。', '1は各色3枚、2・3・4は2枚、5は1枚だけです。', '山札がなくなったら、全員あと1回ずつで終了です。', 'CPUは、1枚だけに付くヒントを「それを出して」の合図として使います。']],
+  meter: ['だいたいメーター', '協力・約10分', '秘密の数字を言葉でたとえて、小さい順に出す', ['1人ずつ、1〜100の秘密の数字を受け取ります。数字は言ってはいけません。', 'お題に沿って、自分の数字の大きさを言葉でたとえます。', '話し合って、一番小さいと思う人から「出す」を押します。', 'もっと小さい数字を持つ人がいたら、その枚数だけライフが減ります。', '1人1枚→2枚→3枚と増えて、3ステージ突破でクリア。突破するとライフが1戻ります（最大3）。', 'CPUは自分の数字を言葉でたとえます。いつ出すかは人間が決めて、CPUの札のボタンを押します。']],
   cactus: ['サボテン座布団', '対戦・約15分', '伏せた札を何枚めくれるか。はったりと度胸の勝負', ['全員が座布団3枚とサボテン1枚を持ち、まず1枚ずつ伏せます。', '番が来たら、もう1枚重ねて伏せるか、「座布団を○枚めくれる」と宣言します。', '宣言が始まったら、枚数を上げるか、降りるかだけ。残った1人が挑戦者です。', '挑戦者は自分の札を全部めくってから、他の人の札を上から順にめくります。', '宣言した枚数の座布団をめくれたら1点。2点で勝ちです。', 'サボテンが出たら失敗で、札を1枚失います。札がなくなったら脱落です。']],
   brow: ['おでこの合計', '対戦・約10分', '見えないのは自分の数だけ。合計を読んで競り上げる', ['全員に1枚ずつカードが配られます。見えるのは他の人のカードだけです。', '順番に「合計は○以上ある」と思う数を、前の人より大きく言います。', '前の人の数が大きすぎると思ったら「多すぎ！」。', '言った数が本当の合計より大きければ言った人、合計以下なら「多すぎ！」の人がライフを1失います。', '特別な札：×2は合計が2倍、「最大→0」は一番大きい数が0に、「？」は山札から1枚追加、「混ぜる」は0で、次の回に山札を混ぜ直します。', 'マイナスの札もあります。ライフ3つを失うと脱落、最後の1人が勝ちです。']],
   dive: ['もぐれ！沈没船', '対戦・約15分', '進むか、帰るか。全員同時に決めるチキンレース', ['沈没船の部屋を1つずつ開けます。宝は中にいる人で山分けし、余りは部屋に残ります。', '次へ進むか、船に帰るかを全員が同時に選びます。', '帰ると手持ちの宝が確定。部屋に残った宝も、同時に帰る人で山分けします。', '危険が5種類。同じ危険が2回出ると、まだ中にいる人の手持ちは全部なくなります。', '遺物は、1人だけで帰ったときにまとめて持ち帰れます。', '5回もぐって、合計が一番多い人の勝ちです。']]
@@ -415,11 +563,60 @@ const store = { get(k) { try { return JSON.parse(localStorage.getItem('sannin:' 
 let myId = store.get('id'); if (!myId) { myId = Math.random().toString(36).slice(2, 12); store.set('id', myId); }
 const IN_CLAUDE = !!window.claude;
 let toastT; const toast = m => { $('toast').textContent = m; $('toast').classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => $('toast').classList.remove('on'), 2600); };
+const local1 = () => mode === 'demo' || mode === 'solo';
+const SPK = () => ubtn(`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9z" fill="currentColor"/>${muted ? '<path d="M16 9l6 6M22 9l-6 6" stroke="currentColor" stroke-width="2.4"/>' : '<path d="M16 8q3 4 0 8M19 5q5 7 0 14" stroke="currentColor" stroke-width="2.2" fill="none"/>'}</svg>`, { mute: 1 }, 'ic', `aria-label="${muted ? '音を出す' : '音を消す'}"`);
 const name = p => p === V.me ? 'あなた' : h(V.seats[p].n);
 const myTurn = () => V.v && V.v.turn === V.me;
 const seatRow = (now, line) => `<div class="seats">${V.seats.map((s, p) => `<div class="seat ${now(p) ? 'now' : ''} ${s.on ? '' : 'off'}"><b>${p === V.me ? '★' : ''}${h(s.n)}</b>${s.on ? line(p) : '接続待ち'}</div>`).join('')}</div>`;
 const again = `<div class="row eq">${btn('もう一度', { t: 'again' }, 'main')}${btn('ほかのゲーム', { t: 'quit' })}</div>`;
 const hearts = n => '♥'.repeat(n) + '♡'.repeat(3 - n);
+
+// ===== 音（ファイルなし。その場で合成する） =====
+let AC, muted = store.get('mute') || false;
+function unlock() { if (muted) return; try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state !== 'running') AC.resume(); } catch { } }
+function tone(f, at = 0, len = .12, type = 'triangle', vol = .2, to) {
+  const t = AC.currentTime + at, o = AC.createOscillator(), g = AC.createGain(); o.type = type; o.frequency.setValueAtTime(f, t); if (to) o.frequency.exponentialRampToValueAtTime(to, t + len);
+  g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .008); g.gain.exponentialRampToValueAtTime(.0001, t + len); o.connect(g).connect(AC.destination); o.start(t); o.stop(t + len + .02);
+}
+function noise(at, len, freq, vol) {
+  const n = Math.floor(AC.sampleRate * len), b = AC.createBuffer(1, n, AC.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n);
+  const s = AC.createBufferSource(), f = AC.createBiquadFilter(), g = AC.createGain(); s.buffer = b; f.type = 'bandpass'; f.frequency.value = freq; g.gain.value = vol; s.connect(f).connect(g).connect(AC.destination); s.start(AC.currentTime + at);
+}
+const seq = (ns, gap, len, type, vol) => ns.forEach((f, i) => tone(f, i * gap, len, type, vol));
+const SOUND = {
+  tap: () => tone(620, 0, .05, 'sine', .12),
+  card: () => { noise(0, .09, 2600, .5); tone(190, .03, .07, 'sine', .22, 110); },
+  turn: () => seq([784, 1047], .11, .24, 'triangle', .22),
+  join: () => seq([523, 659, 784], .08, .16, 'triangle', .18),
+  start: () => seq([392, 523, 659, 784], .09, .2, 'triangle', .2),
+  good: () => seq([659, 784, 988, 1319], .07, .2, 'triangle', .2),
+  bad: () => { tone(220, 0, .35, 'sawtooth', .12, 90); noise(0, .2, 300, .5); },
+  no: () => tone(180, 0, .12, 'square', .06),
+  coin: () => { tone(988, 0, .07, 'square', .06); tone(1319, .07, .22, 'square', .06); },
+  alarm: () => seq([440, 330, 440, 330], .11, .11, 'square', .07),
+  win: () => { seq([523, 659, 784, 1047, 784, 1047], .12, .28, 'triangle', .22); seq([262, 330, 392], .24, .4, 'sine', .15); },
+  lose: () => seq([392, 370, 349, 262], .19, .32, 'triangle', .2)
+};
+function snd(k) { if (muted || !AC || AC.state !== 'running' || !SOUND[k]) return; window.__snd = (window.__snd || []).concat(k); try { SOUND[k](); } catch { } }
+// 画面の変化を見て、鳴らす音を1つ選ぶ
+function soundFor(o, n) {
+  if (!o) return 'join'; if (o.game !== n.game) return n.game ? 'start' : 'tap';
+  if (!n.game) return n.seats.length > o.seats.length ? 'join' : null;
+  const a = o.v, b = n.v, k = n.game, me = n.me; if (JSON.stringify(a) === JSON.stringify(b)) return null;
+  const ph = b.phase !== a.phase && b.phase;
+  if (k === 'crew') { if (ph === 'win' || ph === 'lose') return ph; if (b.tasks.filter(t => t.d).length > a.tasks.filter(t => t.d).length && b.tno > a.tno) return 'good'; if (ph === 'pick') return 'start'; }
+  if (k === 'stars') { if (ph === 'over') return b.miss ? 'win' : 'lose'; if (b.miss < a.miss) return 'bad'; if (b.score > a.score) return 'good'; if (b.log[0] && b.log[0].t === 'hint' && b.log[0].to === me && b.hint < a.hint) return 'coin'; }
+  if (k === 'meter') { if (ph === 'done') return 'win'; if (ph === 'over') return 'lose'; if (b.life < a.life) return 'bad'; if (ph === 'clear') return 'good'; if (ph === 'play') return 'start'; }
+  if (k === 'cactus') { if (ph === 'over') return b.win === me ? 'win' : 'lose'; if (ph === 'res' || ph === 'drop') return b.res.ok ? 'good' : 'bad'; }
+  if (k === 'brow') { if (ph === 'over') return b.win === me ? 'win' : 'lose'; if (ph === 'res') return b.res.loser === me ? 'bad' : 'good'; }
+  if (k === 'dive') {
+    if (ph === 'over') return b.bank[me] === Math.max(...b.bank) ? 'win' : 'lose'; if (b.bust != null && a.bust == null) return 'bad';
+    const c = b.path[b.path.length - 1]; if (b.path.length !== a.path.length || b.round !== a.round) return c && c.k === 'h' ? 'alarm' : 'coin'; if (ph === 'res') return 'coin';
+  }
+  if (b.turn === me && a.turn !== me && !/res|over|win|lose/.test(b.phase)) return 'turn';
+  return 'card';
+}
+
 
 // ===== 各ゲームの画面 =====
 const UI = {
@@ -430,14 +627,14 @@ const UI = {
     let s = seatRow(p => v.phase !== 'win' && v.phase !== 'lose' && v.turn === p, p => `${v.cap === p ? '船長 ' : ''}手札${v.cnt[p]}`);
     if (v.phase === 'win') s += `<div class="win"><h2>配達完了！</h2><p>第${v.lv}便を${v.tries}回目で成功しました。</p></div>`;
     if (v.phase === 'lose') s += `<div class="win"><h2>配達失敗</h2><p>${v.why}（第${v.lv}便・${v.tries}回目）</p></div>`;
-    s += `<div class="table"><b>第${v.lv}便の荷物</b><div class="hand">${v.tasks.map((t, i) => `<div class="center" style="display:grid;gap:3px;width:62px">${card(t.c, v.phase === 'pick' && t.p === null ? (ui.task === i ? 'sel' : '') : t.d === 1 ? 'dim' : '', v.phase === 'pick' && t.p === null && mine ? pickAttr({ task: i }) : '')}<span style="font-size:13px;line-height:1.3;font-weight:700">${ord(t.o) ? ord(t.o) + '<br>' : ''}${t.p === null ? '未定' : t.d === 1 ? '済' : t.d === -1 ? '失敗' : name(t.p)}</span></div>`).join('')}</div></div>`;
+    s += `<div class="table t-task"><b>第${v.lv}便の荷物</b><div class="hand">${v.tasks.map((t, i) => `<div class="center" style="display:grid;gap:3px;width:62px">${card(t.c, v.phase === 'pick' && t.p === null ? (ui.task === i ? 'sel' : '') : t.d === 1 ? 'dim' : '', v.phase === 'pick' && t.p === null && mine ? pickAttr({ task: i }) : '')}<span style="font-size:13px;line-height:1.3;font-weight:700">${ord(t.o) ? ord(t.o) + '<br>' : ''}${t.p === null ? '未定' : t.d === 1 ? '済' : t.d === -1 ? '失敗' : name(t.p)}</span></div>`).join('')}</div></div>`;
     const cs = v.comm.map((c, p) => c ? `<div class="row">${card(c.c, 's')}<span>${name(p)}：この色で${{ max: '最大', min: '最小', only: '唯一' }[c.k]}</span></div>` : '').join('');
-    if (cs) s += `<div class="table"><b>通信</b>${cs}</div>`;
+    if (cs) s += `<div class="table t-comm"><b>通信</b>${cs}</div>`;
     if (v.trick.length || v.last) {
       const tr = v.trick.length ? v.trick : v.last.cards;
-      s += `<div class="table"><b>${v.trick.length ? `第${v.tno + 1}トリック` : `第${v.tno}トリックは${name(v.last.w)}が獲得`}</b><div class="row" style="gap:16px;min-height:96px">${tr.map(x => `<div class="center" style="display:grid;gap:3px">${card(x.c)}<span class="sub">${name(x.p)}</span></div>`).join('')}</div></div>`;
+      s += `<div class="table t-trick"><b>${v.trick.length ? `第${v.tno + 1}トリック` : `第${v.tno}トリックは${name(v.last.w)}が獲得`}</b><div class="row" style="gap:16px;min-height:96px">${tr.map(x => `<div class="center" style="display:grid;gap:3px">${card(x.c)}<span class="sub">${name(x.p)}</span></div>`).join('')}</div></div>`;
     }
-    s += `<div style="display:grid;gap:10px"><b>あなたの手札</b><div class="hand mine">${v.hand.map(c => card(c, (ui.c === c ? 'sel ' : '') + (ok(c) || v.phase === 'pick' ? '' : 'dim'), pickAttr({ c }))).join('')}</div></div>`;
+    s += `<div class="t-mine" style="display:grid;gap:10px"><b>あなたの手札</b><div class="hand mine">${v.hand.map(c => card(c, (ui.c === c ? 'sel ' : '') + (ok(c) || v.phase === 'pick' ? '' : 'dim'), pickAttr({ c }))).join('')}</div></div>`;
     if (v.phase === 'win' || v.phase === 'lose') {
       const nx = v.phase === 'win' && v.lv < v.max;
       s += dock(`<div class="row eq">${btn(nx ? `第${v.lv + 1}便へ` : 'もう一度', { t: 'lv', n: nx ? v.lv + 1 : v.lv }, 'main')}${ubtn('便を選ぶ', { dlg: 'lv' })}${btn('終わる', { t: 'quit' })}</div>`);
@@ -455,14 +652,14 @@ const UI = {
     let s = '';
     if (v.phase === 'over') s += `<div class="win"><h2>${v.score}点 / 25点</h2><p>${!v.miss ? '3回失敗したので、ここで終了です。' : v.score === 25 ? '完璧な星空です！' : v.score >= 20 ? 'かなり見事な星空です。' : v.score >= 14 ? 'いい星空ができました。' : '次はもっと並べられそうです。'}</p></div>`;
     s += `<div class="row" style="justify-content:space-between;font-weight:700"><span>ヒント ${v.hint}/8</span><span>失敗 ${3 - v.miss}/3</span><span>山札 ${v.deck}</span><span>${v.score}点</span></div>${v.fin !== null && v.phase === 'play' ? `<p class="call">山札切れ。残り${v.fin}手番です</p>` : ''}
-    <div class="row" style="justify-content:center">${v.pile.map((n, c) => star(c, n || '–', n ? '' : 'dim')).join('')}</div>`;
+    <div class="row t-pile" style="justify-content:center">${v.pile.map((n, c) => star(c, n || '–', n ? '' : 'dim')).join('')}</div>`;
     v.hands.forEach((hd, p) => {
       if (p === V.me) return;
       const to = ui.to === p, hit = x => to && ui.k && x[ui.k] === ui.v;
       s += `<div class="table"><b>${name(p)}の手札${v.turn === p && v.phase === 'play' ? '（手番中）' : ''}</b><div class="hand">${hd.map(x => `<div class="center" style="display:grid;gap:4px">${star(x.c, x.n, hit(x) ? 'sel' : '')}<span style="font-size:13px;font-weight:700">${x.kc || x.kn ? (x.kc ? STAR[x.c][2] : '') + (x.kn ? x.n : '') : '―'}</span></div>`).join('')}</div>
       ${mine && v.hint ? `<div class="row" style="gap:6px"><span class="sub">ヒント</span>${[...new Set(hd.map(x => x.c))].sort().map(c => ubtn(STAR[c][2], { to: p, k: 'c', v: c, id: null }, to && ui.k === 'c' && ui.v === c ? 'main' : '', 'style="padding:6px 12px"')).join('')}${[...new Set(hd.map(x => x.n))].sort().map(n => ubtn(n, { to: p, k: 'n', v: n, id: null }, to && ui.k === 'n' && ui.v === n ? 'main' : '', 'style="padding:6px 14px"')).join('')}</div>` : ''}</div>`;
     });
-    s += `<div style="display:grid;gap:10px"><b>あなたの手札（ヒントで分かったことだけ表示）</b><div class="hand">${v.hands[V.me].map(x => star(x.c, x.n, ui.id === x.id ? 'sel' : '', pickAttr({ id: x.id, to: null, k: null }))).join('')}</div></div>
+    s += `<div class="t-mine" style="display:grid;gap:10px"><b>あなたの手札（ヒントで分かったことだけ表示）</b><div class="hand">${v.hands[V.me].map(x => star(x.c, x.n, ui.id === x.id ? 'sel' : '', pickAttr({ id: x.id, to: null, k: null }))).join('')}</div></div>
     ${L ? `<div class="log">${L}</div>` : ''}<div class="sub">捨て札：${v.disc.length ? v.disc.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(([c, n]) => STAR[c][2] + n).join('、') : 'なし'}</div>`;
     if (v.phase === 'over') return s + dock(again);
     if (!mine) return s + dock(`<p class="call">${name(v.turn)}の番</p>`);
@@ -476,12 +673,14 @@ const UI = {
     if (v.phase === 'clear') s += `<div class="win"><h2>ステージ${v.lv}突破！</h2></div>`;
     if (v.phase === 'over') s += `<div class="win"><h2>ライフ切れ</h2><p>残っていた数字：${v.rest.map((r, p) => r.length ? name(p) + ' ' + r.join('・') : '').filter(Boolean).join('、') || 'なし'}</p></div>`;
     s += `<div class="row" style="justify-content:space-between;font-weight:900"><span>ステージ ${v.lv}/3</span><span aria-label="ライフ${v.life}">ライフ ${hearts(v.life)}</span></div>
-    <div class="table"><span class="sub">お題</span><h2 style="font-size:27px;line-height:1.3">${v.topic[0]}</h2><div style="display:grid;gap:4px"><div style="height:14px;border-radius:7px;background:linear-gradient(90deg,#4aa7d8,#fff,#c4201f)"></div><div style="display:flex;justify-content:space-between;gap:12px;font-weight:700;font-size:14px"><span>1 ${v.topic[1]}</span><span style="text-align:right">${v.topic[2]} 100</span></div></div>${!v.pile.length && v.phase === 'play' ? btn('お題を変える', { t: 'topic' }) : ''}</div>`;
-    if (v.phase === 'play') s += `<div class="center" style="display:grid;gap:4px"><b>あなたの数字</b><div class="row" style="justify-content:center;gap:22px">${v.hand.length ? v.hand.map((n, i) => `<span class="big" ${i ? 'style="opacity:.45;font-size:44px"' : ''}>${n}</span>`).join('') : '<p>全部出しました</p>'}</div></div>`;
-    s += v.pile.length ? `<div class="table"><b>出たカード</b>${v.pile.map(x => `<div class="row"><span class="big" style="font-size:24px;width:52px">${x.n}</span><span>${name(x.p)}${x.bad ? '　出し損ね（ライフ−1）' : ''}</span></div>`).join('')}</div>` : '';
+    <div class="table t-topic"><span class="sub">お題</span><h2 style="font-size:27px;line-height:1.3">${v.topic[0]}</h2><div style="display:grid;gap:4px"><div style="height:14px;border-radius:7px;background:linear-gradient(90deg,#4aa7d8,#fff,#c4201f)"></div><div style="display:flex;justify-content:space-between;gap:12px;font-weight:700;font-size:14px"><span>1 ${v.topic[1]}</span><span style="text-align:right">${v.topic[2]} 100</span></div></div>${!v.pile.length && v.phase === 'play' ? btn('お題を変える', { t: 'topic' }) : ''}</div>`;
+    if (v.phase === 'play') s += `<div class="center t-num" style="display:grid;gap:4px"><b>あなたの数字</b><div class="row" style="justify-content:center;gap:22px">${v.hand.length ? v.hand.map((n, i) => `<span class="big" ${i ? 'style="opacity:.45;font-size:44px"' : ''}>${n}</span>`).join('') : '<p>全部出しました</p>'}</div></div>`;
+    const cl = v.clue.map((c, p) => c && c.length ? `<div class="table"><div class="row" style="justify-content:space-between"><b>${name(p)}</b>${v.phase === 'play' ? btn('この札を出す', { t: 'play', q: p }, 'main') : ''}</div><div class="row">${c.map((x, i) => `<span class="say" ${i ? 'style="opacity:.6"' : ''}>${h(x)}</span>`).join('<span>→</span>')}</div></div>` : '').join('');
+    if (cl && v.phase === 'play') s += `<div class="t-clue" style="display:grid;gap:10px"><b>CPUのたとえ（小さい順。出す判断はみんなで）</b>${cl}</div>`;
+    s += v.pile.length ? `<div class="table t-pileM"><b>出たカード</b>${v.pile.map(x => `<div class="row"><span class="big" style="font-size:24px;width:52px">${x.n}</span><span>${name(x.p)}${x.bad ? '　出し損ね（ライフ−1）' : ''}</span></div>`).join('')}</div>` : '';
     if (v.phase === 'clear') return s + dock(btn('次のステージへ', { t: 'next' }, 'main'));
     if (v.phase !== 'play') return s + dock(again);
-    if (!v.hand.length) return s + dock('<p class="call">仲間が出すのを待っています</p>');
+    if (!v.hand.length) return s + dock(`<p class="call">${v.clue.some(c => c && c.length) ? 'CPUの札を、小さそうな順に出してください' : '仲間が出すのを待っています'}</p>`);
     return s + dock(ui.sure ? `<p class="call">${v.hand[0]}を出しますか？</p><div class="row eq">${btn('出す', { t: 'play' }, 'main')}${ubtn('やめる', { sure: 0 })}</div>` : ubtn('自分が一番小さいと思うので出す', { sure: 1 }, 'main'));
   },
   cactus(v) {
@@ -490,7 +689,7 @@ const UI = {
     if (v.phase === 'over') s += `<div class="win"><h2>${name(v.win)}の勝ち！</h2></div>`;
     else if (v.phase === 'res') s += `<div class="win"><h2>${v.res.ok ? '成功！' : 'サボテン！'}</h2><p>${name(v.bidder)}は${v.res.ok ? `${v.bid}枚めくって1点獲得` : `札を1枚失いました${v.res.out ? '（脱落）' : ''}`}</p></div>`;
     if (v.bid) s += `<div class="center" style="display:grid"><b>${name(v.bidder)}の宣言</b><span class="big">${v.bid}枚</span></div>`;
-    s += v.stack.map((st, p) => v.left[p] || st.length ? `<div class="table"><div class="row" style="justify-content:space-between"><b>${name(p)}の山（${st.length}枚）</b>${v.phase === 'open' && mine && st.includes('?') ? btn('上から1枚めくる', { t: 'flip', to: p }, 'main') : ''}</div><div class="row" style="min-height:58px">${st.slice().reverse().map(k => `<span class="disc ${k === '?' ? '' : 'open'}" aria-label="${KN[k] || '伏せ札'}">${DISC[k]}</span>`).join('') || '<span class="sub">まだ伏せていません</span>'}</div>${p === V.me && st.length && !end ? `<p class="sub">自分の札（上から）：${v.my.slice().reverse().map(k => KN[k]).join('、')}</p>` : ''}</div>` : '').join('');
+    s += v.stack.map((st, p) => v.left[p] || st.length ? `<div class="table t-s${p}"><div class="row" style="justify-content:space-between"><b>${name(p)}の山（${st.length}枚）</b>${v.phase === 'open' && mine && st.includes('?') ? btn('上から1枚めくる', { t: 'flip', to: p }, 'main') : ''}</div><div class="row" style="min-height:58px">${st.slice().reverse().map(k => `<span class="disc ${k === '?' ? '' : 'open'}" aria-label="${KN[k] || '伏せ札'}">${DISC[k]}</span>`).join('') || '<span class="sub">まだ伏せていません</span>'}</div>${p === V.me && st.length && !end ? `<p class="sub">自分の札（上から）：${v.my.slice().reverse().map(k => KN[k]).join('、')}</p>` : ''}</div>` : '').join('');
     if (v.phase === 'over') return s + dock(again);
     if (v.phase === 'res') return s + dock(btn('次の回へ', { t: 'next' }, 'main'));
     if (!alive) return s + dock('<p class="call">脱落しました。勝負を見守りましょう</p>');
@@ -512,8 +711,8 @@ const UI = {
       const r = v.res, t = v.by;
       s += `<div class="win"><h2>${v.phase === 'over' ? name(v.win) + 'の勝ち！' : '合計は' + r.total}</h2><p>${name(t)}の宣言は${v.cur}、本当の合計は${r.total}。${name(r.loser)}がライフを1失いました。</p>${r.draw !== null || r.top !== null || r.x2 ? `<p class="sub">${[r.draw !== null ? `？で「${lab(r.draw)}」を追加` : '', r.top !== null ? `最大の${r.top}が0に` : '', r.x2 ? '合計が2倍' : ''].filter(Boolean).join('、')}</p>` : ''}</div>`;
     }
-    s += `<div class="seats">${v.card.map((c, p) => c === null ? '<div></div>' : `<div class="center" style="display:grid;gap:6px"><div style="background:${c === 'hide' ? 'var(--i)' : '#fff'};color:${c === 'hide' ? 'var(--g)' : typeof c === 'number' ? '#0b2b3b' : '#cc1c57'};border-radius:14px;width:100%;height:120px;display:grid;place-items:center" class="big"><span style="font-size:${typeof c === 'number' || c === 'x2' || c === '?' ? 44 : 22}px">${lab(c)}</span></div><b>${name(p)}</b></div>`).join('')}</div>`;
-    if (!end) s += `<div class="center" style="display:grid"><b>${v.cur ? name(v.by) + 'の宣言' : 'まだ宣言はありません'}</b><span class="big" style="font-size:88px">${v.cur || '―'}</span></div>`;
+    s += `<div class="seats t-cards">${v.card.map((c, p) => c === null ? '<div></div>' : `<div class="center" style="display:grid;gap:6px"><div style="background:${c === 'hide' ? 'var(--i)' : '#fff'};color:${c === 'hide' ? 'var(--g)' : typeof c === 'number' ? '#0b2b3b' : '#cc1c57'};border-radius:14px;width:100%;height:120px;display:grid;place-items:center" class="big"><span style="font-size:${typeof c === 'number' || c === 'x2' || c === '?' ? 44 : 22}px">${lab(c)}</span></div><b>${name(p)}</b></div>`).join('')}</div>`;
+    if (!end) s += `<div class="center t-cur" style="display:grid"><b>${v.cur ? name(v.by) + 'の宣言' : 'まだ宣言はありません'}</b><span class="big" style="font-size:88px">${v.cur || '―'}</span></div>`;
     s += `<p class="sub" style="text-align:center">山札 残り${v.deck}枚</p>`;
     if (v.phase === 'over') return s + dock(again);
     if (v.phase === 'res') return s + dock(btn('次の回へ', { t: 'next' }, 'main'));
@@ -530,7 +729,7 @@ const UI = {
     } else if (v.phase === 'res') s += `<div class="win"><h2>${v.bust != null ? HZ[v.bust] + 'に襲われた！' : '全員帰還'}</h2>${v.bust != null ? `<p>${[0, 1, 2].filter(p => v.inn[p]).map(p => `${name(p)} −${v.lost[p]}`).join('、')}</p>` : ''}</div>`;
     if (!end) s += `<div class="row" style="justify-content:space-between;font-weight:900"><span>${v.round}回目 / 5回</span><span>未開封 ${v.deck}部屋</span></div>`;
     if (v.ev) s += `<p>${v.ev.out.map(name).join('と')}が帰還。1人あたり部屋の残り${v.ev.got}点${v.ev.rel ? `と遺物${v.ev.rel}点` : ''}を回収しました。</p>`;
-    if (!end) s += `<div class="path">${v.path.map((c, i) => `<div class="room ${c.k}" ${i === v.path.length - 1 ? 'style="outline:3px solid #fff"' : ''}>${c.k === 't' ? `<b>${c.v}</b>残り${c.left}` : c.k === 'h' ? `<b style="font-size:16px;line-height:1.65">${HZ[c.h]}</b>危険` : `<b>${c.x ? '―' : c.v}</b>遺物`}</div>`).join('')}</div>`;
+    if (!end) s += `<div class="path t-path">${v.path.map((c, i) => `<div class="room ${c.k}" ${i === v.path.length - 1 ? 'style="outline:3px solid #fff"' : ''}>${c.k === 't' ? `<b>${c.v}</b>残り${c.left}` : c.k === 'h' ? `<b style="font-size:16px;line-height:1.65">${HZ[c.h]}</b>危険` : `<b>${c.x ? '―' : c.v}</b>遺物`}</div>`).join('')}</div>`;
     if (v.gone.length) s += `<p class="sub">取り除かれた危険：${v.gone.map(x => HZ[x]).join('、')}</p>`;
     if (end) return s + dock(again);
     if (v.phase === 'res') return s + dock(btn(v.round < 5 ? '次の潜水へ' : '結果を見る', { t: 'next' }, 'main'));
@@ -541,18 +740,20 @@ const UI = {
 
 // ===== 全体の描画 =====
 const TABLE = '<svg viewBox="0 0 520 190" aria-hidden="true"><ellipse cx="260" cy="150" rx="250" ry="62" fill="#8f1a0f"/><ellipse cx="260" cy="118" rx="226" ry="66" fill="#ffd84d"/><ellipse cx="260" cy="112" rx="226" ry="64" fill="#ffe58a"/><g transform="rotate(-14 110 105)"><rect x="82" y="68" width="50" height="82" rx="9" fill="#2a0d00"/><rect x="87" y="75" width="40" height="66" rx="4" fill="#9ad4ea"/><circle cx="107" cy="108" r="12" fill="#cc1c57"/></g><g transform="rotate(13 410 105)"><rect x="386" y="68" width="50" height="82" rx="9" fill="#2a0d00"/><rect x="391" y="75" width="40" height="66" rx="4" fill="#4a2350"/><path d="M399 126l12-32 12 20" stroke="#ffc9da" stroke-width="4" fill="none"/></g><rect x="236" y="34" width="50" height="78" rx="9" fill="#2a0d00"/><rect x="241" y="41" width="40" height="62" rx="4" fill="#05545c"/><path d="M247 76h28q-4 14-14 14t-14-14z" fill="#ffcb52"/><g transform="rotate(-9 216 142)"><rect x="196" y="116" width="38" height="52" rx="6" fill="#7fc4ff"/><path d="M215 128l11 20h-22z" fill="#06284a"/></g><rect x="244" y="118" width="38" height="52" rx="6" fill="#ff9fb4"/><circle cx="263" cy="144" r="10" fill="#5c0820"/><g transform="rotate(10 312 142)"><rect x="292" y="114" width="38" height="52" rx="6" fill="#8be0a4"/><path d="M311 128l10 12-10 12-10-12z" fill="#06371a"/></g></svg>';
-const bands = click => Object.keys(INFO).map(k => { const [n, t, d] = INFO[k]; return ubtn(`<span>${fig(k)}<span><b>${n}</b><span class="sub">${t}</span><br>${d}</span></span>`, click ? { start: k } : { dlg: k }, 'band ' + k); }).join('');
+const bands = () => Object.keys(INFO).map(k => { const [n, t, d] = INFO[k]; return ubtn(`<span>${fig(k)}<span><b>${n}</b><span class="sub">${t}</span><br>${d}</span></span>`, { dlg: k }, 'band ' + k); }).join('');
 function home() {
-  document.body.className = ''; const old = store.get('last'), fresh = old && Date.now() - old.at < 6 * 3600e3;
+  document.body.className = ''; const old = store.get('last'), fresh = old && old.ver === 2 && Date.now() - old.at < 6 * 3600e3;
   const code = (location.hash.match(/^#(\d{4})$/) || [])[1] || '';
-  $('app').innerHTML = `<div class="wrap cover"><div>${TABLE}</div><div><h1>三人卓</h1><p>3台のスマホで遊ぶ、協力3本と対戦3本</p></div>
-  ${fresh ? ubtn(`部屋 ${h(old.code)} に戻る`, { resume: 1 }, 'main') : ''}
+  $('app').innerHTML = `<div class="wrap cover"><div>${TABLE}</div><div class="top"><div><h1>三人卓</h1><p>協力3本と対戦3本。足りない席はCPUが入ります</p></div>${SPK()}</div>
+  ${fresh ? ubtn(old.host === 2 ? 'ひとり遊びの続きに戻る' : `部屋 ${h(old.code)} に戻る`, { resume: 1 }, 'main') : ''}
   <label>あなたの名前<input id="nick" maxlength="8" autocomplete="off" placeholder="8文字まで" value="${h(store.get('name') || '')}"></label>
-  ${ubtn('部屋をつくる（1人だけ）', { host: 1 }, 'main')}
+  ${ubtn('ひとりで遊ぶ（CPU2人と）', { solo: 1 }, 'main')}
+  ${ubtn('みんなで遊ぶ部屋をつくる', { host: 1 }, 'main')}
   <div class="join"><label>部屋番号<input id="roomno" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="4けた" value="${code}"></label>${ubtn('入る', { join: 1 }, 'main', 'style="min-height:50px"')}</div>
-  ${ubtn('1台で試す（3人分を切り替えて操作）', { demo: 1 })}</div>${bands(false)}`;
+  ${ubtn('1台で3人分を操作する', { demo: 1 })}</div>${bands()}`;
 }
 function render() {
+  if (TU) return tutRender();
   if (mode === 'home') return;
   $('demo').innerHTML = mode === 'demo' ? `<div class="demo"><div><span>お試し</span>${S.seats.map((s, i) => ubtn(s.n, { look: i }, i === look ? 'main' : '')).join('')}${ubtn('終了', { leave: 1 })}</div></div>` : '';
   if (!V) { document.body.className = ''; $('app').innerHTML = `<div class="wrap"><h1 style="font-size:32px">部屋 ${h(roomCode)}</h1><p class="call">${conn === 'full' ? 'この部屋は満席です' : 'つないでいます…'}</p><p>${conn === 'full' ? '別の部屋番号を確かめてください。' : '親のスマホで部屋の画面が開いているか、番号が合っているか確かめてください。'}</p>${ubtn('やめる', { leave: 1 })}</div>`; return; }
@@ -560,39 +761,165 @@ function render() {
   const off = conn !== 'ok' ? '<p class="win call">接続が切れました。つなぎ直しています…</p>' : '';
   if (!V.game) {
     const n = V.seats.length, ready = n === N;
-    $('app').innerHTML = `<div class="wrap cover">${off}<div class="top"><h2>${ready ? 'ゲームを選ぶ' : '3人そろうのを待っています'}</h2>${ubtn('出る', { dlg: 'leave' })}</div>
-    ${mode === 'demo' ? '' : `<div><b>部屋番号</b><div class="big code">${h(roomCode)}</div>${ready ? '' : `<p>ほかの2人は、同じページを開いてこの番号を入れます。</p>`}</div>`}
-    ${ready || mode === 'demo' || IN_CLAUDE ? '' : ubtn('招待リンクを送る', { share: 1 }, 'main')}
-    <div class="seats">${[0, 1, 2].map(p => { const s = V.seats[p]; return `<div class="seat ${s ? '' : 'off'}"><b>${s ? h(s.n) : '空席'}</b>${s ? (s.on ? (p ? '参加中' : '親') : '接続待ち') : '―'}</div>`; }).join('')}</div>
-    ${ready ? '<p>下から選ぶと、すぐ始まります。だれが選んでもかまいません。</p>' : '<p>待っている間に、下のゲームを押すと遊び方を読めます。</p>'}</div>${bands(ready)}`;
+    $('app').innerHTML = `<div class="wrap cover">${off}<div class="top"><h2>${ready ? 'ゲームを選ぶ' : '仲間を待っています'}</h2><div class="row" style="flex-wrap:nowrap">${SPK()}${ubtn('出る', { dlg: 'leave' })}</div></div>
+    ${local1() ? '' : `<div><b>部屋番号</b><div class="big code">${h(roomCode)}</div>${ready ? '' : `<p>ほかの人は、同じページを開いてこの番号を入れます。足りない席はCPUで埋められます。</p>`}</div>`}
+    ${ready || local1() || IN_CLAUDE ? '' : ubtn('招待リンクを送る', { share: 1 }, 'main')}
+    <div class="seats">${[0, 1, 2].map(p => { const s = V.seats[p]; return `<div class="seat ${s ? '' : 'off'}"><b>${s ? h(s.n) : '空席'}</b>${s ? (s.b ? 'CPU' : s.on ? (p ? '参加中' : '親') : '接続待ち') : '―'}</div>`; }).join('')}</div>
+    ${local1() ? '' : `<div class="row eq">${ready ? '' : btn('空席にCPUを入れる', { t: 'cpu', on: 1 }, 'main')}${V.seats.some(s => s.b) ? btn('CPUを外す', { t: 'cpu', on: 0 }) : ''}</div>`}
+    <p>${ready ? 'ゲームを押すと、遊び方を見てから始められます。だれが選んでもかまいません。' : 'ゲームを押すと、待っている間に遊び方を練習できます。'}</p></div>${bands()}`;
     return;
   }
   const turn = V.v.turn === V.me && !/over|win|lose|res/.test(V.v.phase); if (turn && !wasTurn && mode !== 'demo') try { navigator.vibrate && navigator.vibrate(60); } catch { } wasTurn = turn;
-  $('app').innerHTML = `<div class="wrap">${off}<div class="top"><h2>${INFO[V.game][0]}</h2><div class="row" style="flex-wrap:nowrap">${ubtn('遊び方', { dlg: V.game })}${ubtn('やめる', { dlg: 'quit' })}</div></div>${UI[V.game](V.v)}</div>`;
+  $('app').innerHTML = `<div class="wrap">${off}<div class="top"><h2>${INFO[V.game][0]}</h2><div class="row" style="flex-wrap:nowrap">${SPK()}${ubtn('遊び方', { dlg: V.game })}${ubtn('やめる', { dlg: 'quit' })}</div></div>${V.seats.map((s, p) => s.on ? '' : `<div class="table"><p><b>${h(s.n)}</b>の接続が切れています。戻るまで待つか、CPUに代わってもらえます（戻れば本人に交代します）。</p>${btn('CPUに代わってもらう', { t: 'sub', p })}</div>`).join('')}${UI[V.game](V.v)}</div>`;
   const d = document.querySelector('.dock'); if (d) document.querySelector('.wrap').style.paddingBottom = d.offsetHeight + 24 + 'px';
 }
 function dialog(k) {
   const close = ubtn('閉じる', { close: 1 }), D = $('dlg');
-  if (INFO[k]) D.innerHTML = `<h2>${INFO[k][0]}</h2><ul>${INFO[k][3].map(x => `<li>${x}</li>`).join('')}</ul>${close}`;
+  if (INFO[k]) D.innerHTML = `<div class="rule ${k}">${fig(k)}<div><h2>${INFO[k][0]}</h2><p class="sub">${INFO[k][1]}</p></div></div><div style="display:grid;gap:8px">${mode !== 'home' && V && !V.game && V.seats.length === N ? ubtn('このゲームを始める', { start: k }, 'main') : ''}${ubtn('さわって覚える（約1分）', { tut: k }, 'main')}</div><h3 style="margin-top:18px">くわしいルール</h3><ul>${INFO[k][3].map(x => `<li>${x}</li>`).join('')}</ul>${close}`;
   else if (k === 'lv') D.innerHTML = `<h2>便を選ぶ</h2><p class="sub">数字が大きいほど難しくなります</p><div class="row" style="margin:14px 0">${LEVELS.map((_, i) => btn(i + 1, { t: 'lv', n: i + 1 }, '', false)).join('')}</div>${close}`;
   else D.innerHTML = `<h2>${k === 'quit' ? 'ゲームをやめますか？' : '部屋を出ますか？'}</h2><p style="margin:12px 0">${k === 'quit' ? '3人ともゲーム選択に戻ります。' : '親が出ると、部屋は使えなくなります。'}</p><div class="row eq">${k === 'quit' ? btn('やめる', { t: 'quit' }) : ubtn('出る', { leave: 1 })}${close}</div>`;
   D.showModal();
 }
 
+// ===== さわって覚えるチュートリアル =====  本物の画面と本物のルールで、決まった場面を動かす
+// 手順: m=説明 / hl=光らせる場所 / u=選ばせる / a=押させる操作 / auto=[席, 操作]（相手が自動で動く）
+const sx = c => ({ c: +c[0], n: +c[1], kc: 0, kn: 0, xc: [], xn: [], id: +c.slice(2) });
+const TUT = {
+  crew: {
+    g: () => ({ lv: 1, hands: [['b9', 'a3', 'z4'], ['b7', 'c2', 'd1'], ['b2', 'c5', 'a8']], cap: 0, tasks: [{ c: 'b7', o: 50, p: null, d: 0 }], phase: 'pick', turn: 0, comm: [null, null, null], trick: [], last: null, tno: 10, seen: [], vd: ['', '', ''], why: '', tries: 1 }),
+    s: [
+      { m: 'この「青7」が今回の荷物。担当した人が青7を取れば、3人とも勝ちです。', hl: '.t-task' },
+      { m: '荷物を押して選びます。', u: { task: 0 } }, { m: '自分が担当します。', a: { t: 'pick', i: 0 } },
+      { m: '数字が大きいほど強く、黒い★は何色にも勝つ切り札。あなたは一番強い「青9」を持っています！', hl: '.t-mine' },
+      { m: '青9を選んで…', u: { c: 'b9' } }, { m: '手札の話は禁止。でも1回だけ、カードを「通信」で見せられます。', a: { t: 'tell', c: 'b9' } },
+      { m: '「青はこれ1枚だけ」と伝わりました。', hl: '.t-comm' }, { m: 'では青9を出します。', a: { t: 'play', c: 'b9' } },
+      { auto: [1, { t: 'play', c: 'b7' }], m: '同じ色を持っていたら、必ずその色を出します。ソラが荷物の青7を出してくれました！', hl: '.t-trick' },
+      { auto: [2, { t: 'play', c: 'b2' }], m: '一番大きい青9のあなたが3枚を獲得。青7が届いて、配達成功です！', hl: '.win' }]
+  },
+  stars: {
+    g: () => ({ hands: [['115', '232', '043', '324', '435'].map(sx), ['026', '137', '348', '219', '4410'].map(sx), ['5'].slice(1).concat(['1311', '0412', '2213', '3114', '4215']).map(sx)], deck: ['1116', '2117', '3318', '4119', '0120', '1521'].map(sx), hint: 7, miss: 3, pile: [1, 0, 0, 0, 0], disc: [], turn: 0, fin: null, log: [], phase: 'play' }),
+    s: [
+      { m: '色ごとに1→2→3→4→5と並べます。今は赤1だけ。次に置けるのは、赤2か、ほかの色の1です。', hl: '.t-pile' },
+      { m: 'あなたのカードは、自分にだけ見えません。頼りは仲間のヒントです。', hl: '.t-mine' },
+      { m: 'ソラは赤2を持っています。すぐ置けるので、教えてあげましょう。「2」を押します。', u: { to: 1, k: 'n', v: 2, id: null } },
+      { m: 'ヒントは「色」か「数字」のどちらか。出すと、残り回数が1減ります。', a: { t: 'hint', to: 1, k: 'n', v: 2 } },
+      { auto: [1, { t: 'play', id: 6 }], m: 'ソラはヒントから考えて、赤2を並べました！', hl: '.t-pile' },
+      { auto: [2, { t: 'hint', to: 0, k: 'n', v: 1 }], m: 'モモからあなたへ「このカードは1」。赤以外の1は、まだどの色も置けますね。', hl: '.t-mine' },
+      { m: 'ヒントの付いたカードを選んで…', u: { id: 5, to: null, k: null } }, { m: '並べます！', a: { t: 'play', id: 5 } },
+      { m: '青1が置けました！ 置けないカードを3回出すと終わりなので、自信がないときは「捨てる」でヒントを1回復できます。', hl: '.t-pile' }]
+  },
+  meter: {
+    g: () => ({ lv: 1, life: 3, bag: [], topic: 7, hands: [[72], [30], [95]], pile: [], phase: 'play', bots: [0, 1, 1] }),
+    s: [
+      { m: 'お題はこれ。1が弱そう、100が最強です。', hl: '.t-topic' },
+      { m: 'あなたの秘密の数字は72。数字は言わずに「ゴリラくらい」のように、強さを言葉でたとえます。', hl: '.t-num' },
+      { m: 'ソラは「うさぎ」、モモは「ティラノサウルス」。小さい順に並べると？', hl: '.t-clue' },
+      { m: 'うさぎが一番弱そう。ソラから出します（相手が人なら、本人が押します）。', a: { t: 'play', q: 1 } },
+      { m: '30でした！ 次に小さいのは、ゴリラのあなた。', u: { sure: 1 } }, { m: '72を出します。', a: { t: 'play' } },
+      { m: '最後はティラノサウルス。', a: { t: 'play', q: 2 } },
+      { m: '30→72→95。順番どおりで突破です！ 順番を間違えると、ハートが減ります。', hl: '.t-pileM' }]
+  },
+  cactus: {
+    g: () => ({ all: seats3.map(() => ['f', 'f', 'f', 's']), hand: seats3.map(() => ['f', 'f', 'f', 's']), stack: [[], [], []], up: [0, 0, 0], pts: [0, 0, 0], start: 0, bid: 0, bidder: null, pass: [0, 0, 0], turn: 0, phase: 'lay', res: null }),
+    s: [
+      { m: '全員が座布団3枚とサボテン1枚を持っています。まず座布団を選んで…', u: { put: 'f', pi: 0 } }, { m: 'こっそり伏せます。', a: { t: 'put', k: 'f' } },
+      { auto: [1, { t: 'put', k: 'f' }], m: 'ソラも1枚伏せました。中身は見えません。', hl: '.t-s1' }, { auto: [2, { t: 'put', k: 's' }], m: 'モモも伏せました。座布団？ それともサボテン…？', hl: '.t-s2' },
+      { m: '「座布団を何枚めくれるか」を宣言する勝負です。＋で2枚にして…', u: { bid: 2 } }, { m: '強気に宣言！', a: { t: 'bid', n: 2 } },
+      { auto: [1, { t: 'pass' }], m: 'ソラは降りました。' }, { auto: [2, { t: 'pass' }], m: 'モモも降りたので、あなたの挑戦です。自分の札は自動でめくれて、まず1枚成功。', hl: '.t-s0' },
+      { m: 'あと1枚。ソラの山をめくります！', a: { t: 'flip', to: 1 } },
+      { m: '座布団でした！ これで1点。2点で勝ちです。もしモモの山なら <span class="disc open" style="width:44px;height:44px;vertical-align:middle">' + DISC.s + '</span> で失敗。札を1枚失うところでした。', hl: '.win' }]
+  },
+  brow: {
+    g: () => ({ life: [3, 3, 3], turn: 2, deck: [1, 2, 3, 4, 5], card: [5, 10, 4], cur: 0, by: null, phase: 'bid', res: null }),
+    s: [
+      { m: '見えないのは自分のカードだけ。ソラの10とモモの4で14。これにあなたの数を足したものが、本当の合計です。', hl: '.t-cards' },
+      { auto: [2, { t: 'say', n: 13 }], m: 'モモが「13以上ある」と宣言しました。', hl: '.t-cur' },
+      { m: '次の人は、もっと大きい数を言います。＋5を押して…', u: { say: 19 } }, { m: '「19」と言ってみます。', a: { t: 'say', n: 19 } },
+      { auto: [1, { t: 'say', n: 24 }], m: 'ソラは24。', hl: '.t-cur' }, { auto: [2, { t: 'say', n: 40 }], m: 'モモが40！ 見えている14から考えると、大きすぎませんか？', hl: '.t-cur' },
+      { m: 'そう思ったら、これ！', a: { t: 'doubt' } },
+      { m: 'あなたのカードは5で、合計は19。40は言いすぎだったので、モモのハートが減りました。', hl: '.win' }]
+  },
+  dive: {
+    g: () => ({ round: 1, bank: [0, 0, 0], relic: [0, 0, 0], gone: [], deck: [{ k: 't', v: 5, left: 0 }, { k: 'h', h: 0 }, { k: 't', v: 11, left: 0 }, { k: 'h', h: 0 }], path: [{ k: 't', v: 7, left: 1 }], inn: [1, 1, 1], hold: [2, 2, 2], pick: [null, null, null], phase: 'pick', ev: null }),
+    s: [
+      { m: '最初の部屋で宝を7点発見。3人で2点ずつ分けて、余り1点は部屋に残りました。', hl: '.t-path' },
+      { m: 'もっと奥へ進んでみます。', a: { t: 'go' } }, { auto: [1, { t: 'go' }], q: 1 },
+      { auto: [2, { t: 'go' }], m: '全員が選ぶと、次の部屋が開きます。サメです！ 1匹目はセーフ。でも同じ危険が2回出ると…', hl: '.t-path' },
+      { m: 'もう1回だけ進みます。', a: { t: 'go' } }, { auto: [1, { t: 'go' }], q: 1 },
+      { auto: [2, { t: 'go' }], m: '大きな宝！ 3点ずつ増えて、手持ちは5点。部屋には合計3点残っています。', hl: '.t-path' },
+      { m: 'サメがもう1匹出たら、手持ちは0。ここで帰ります。', a: { t: 'back' } }, { auto: [1, { t: 'go' }], q: 1 },
+      { auto: [2, { t: 'go' }], m: '2匹目のサメ！ 残った2人は手持ちを全部失いました。あなたは部屋の残りも拾って、8点を確定です。', hl: '.win' }]
+  }
+};
+let TU = null, tuT;
+const same = (x, y) => { const k = o => JSON.stringify(Object.entries(o).sort()); return k(x) === k(y); };
+function tutStart(k) { $('dlg').close(); TU = { k, i: 0, g: TUT[k].g(), ui: {}, wait: false }; tutEnter(); }
+function tutView() { return { me: 0, game: TU.k, seats: ['あなた', 'ソラ', 'モモ'].map((n, i) => ({ n, on: 1, b: i ? 1 : 0 })), v: ENG[TU.k].view(TU.g, 0) }; }
+function tutAct(p, a) {
+  const o = tutView(); ENG[TU.k].act(TU.g, a.q || p, a); const n = tutView();
+  const key = x => [x.v.phase, x.v.turn].join(); if (key(o) !== key(n)) TU.ui = {}; snd(soundFor(o, n));
+}
+function tutEnter() {
+  clearTimeout(tuT); const s = TUT[TU.k].s[TU.i]; TU.wait = !!(s && s.auto); render();
+  if (TU.wait) tuT = setTimeout(() => { if (!TU) return; tutAct(...s.auto); TU.wait = false; if (s.q) { TU.i++; tutEnter(); } else render(); }, 850);
+}
+function tutEnd() { clearTimeout(tuT); TU = null; if (mode === 'home') home(); else render(); scrollTo(0, 0); }
+function tutClick(b) {
+  if (b.dataset.t === 'end') return tutEnd(); if (b.dataset.t === 'redo') return tutStart(TU.k);
+  if (TU.wait) return; const s = TUT[TU.k].s[TU.i]; if (!s) return;
+  if (b.dataset.t === 'next') { snd('tap'); TU.i++; return tutEnter(); }
+  if (s.u && b.dataset.u && same(s.u, JSON.parse(b.dataset.u))) { snd('tap'); Object.assign(TU.ui, s.u); TU.i++; return tutEnter(); }
+  if (s.a && b.dataset.a && same(s.a, JSON.parse(b.dataset.a))) { tutAct(0, s.a); TU.i++; return tutEnter(); }
+  snd('no'); toast(s.u || s.a ? '光っているところを押してください' : '上の「次へ」で進みます');
+}
+function tutRender() {
+  const T = TUT[TU.k], s = T.s[TU.i], real = [V, ui]; V = tutView(); ui = TU.ui; let body; try { body = UI[TU.k](V.v); } finally { [V, ui] = real; }
+  document.body.className = TU.k + ' tut'; $('demo').innerHTML = '';
+  const say = TU.wait ? '<span class="dots">相手が考えています</span>' : s ? s.m : 'これで基本はばっちりです！ さっそく遊んでみましょう。';
+  const bt = (t, l, c = '') => `<button class="${c}" data-t="${t}">${l}</button>`;
+  $('app').innerHTML = `<div class="coach"><div>${fig(TU.k)}<p>${say}</p><div class="bar"><i style="width:${Math.round(100 * TU.i / T.s.length)}%"></i></div><div class="row eq">${!s ? bt('redo', 'もう一度見る') + bt('end', 'おわる', 'main') : (TU.wait || s.u || s.a ? '' : bt('next', '次へ', 'main')) + bt('end', 'やめる')}</div></div></div><div class="wrap">${body}</div>`;
+  const d = document.querySelector('.dock'); if (d) document.querySelector('.wrap').style.paddingBottom = d.offsetHeight + 24 + 'px';
+  if (!s || TU.wait) { scrollTo(0, 0); return; }
+  const e = s.u || s.a ? [...document.querySelectorAll('.wrap [data-u],.wrap [data-a]')].find(b => s.u ? b.dataset.u && same(s.u, JSON.parse(b.dataset.u)) : b.dataset.a && same(s.a, JSON.parse(b.dataset.a))) : s.hl && document.querySelector('.wrap ' + s.hl);
+  if (!e) return; e.classList.add('hl'); if (s.u || s.a) e.classList.add('tapme');
+  if (!e.closest('.dock')) { const top = document.querySelector('.coach').offsetHeight + 14, box = e.closest('.table'), r = (box && box.offsetHeight < innerHeight * .45 ? box : e).getBoundingClientRect(), end = innerHeight - (d ? d.offsetHeight : 0) - 14; if (r.top < top || r.bottom > end) scrollBy(0, r.top - top); }
+}
+
+
 // ===== 親の処理：席と進行の管理 =====
-const viewFor = i => ({ me: i, seats: S.seats.map(s => ({ n: s.n, on: s.on })), game: S.game, v: S.game ? ENG[S.game].view(S.g, i) : null });
+const viewFor = i => ({ me: i, seats: S.seats.map(s => ({ n: s.n, on: s.on || s.bot ? 1 : 0, b: s.bot ? 1 : 0 })), game: S.game, v: S.game ? ENG[S.game].view(S.g, i) : null });
+let botT;
+// CPUの番なら、人が目で追える間をおいて動かす
+function botTick() {
+  clearTimeout(botT); if (!S || !S.game || ENG[S.game].over(S.g)) return;
+  const v0 = S.g, pause = S.game === 'crew' && v0.phase === 'play' && !v0.trick.length && v0.last ? 2600 : S.game === 'cactus' && v0.phase === 'open' ? 1500 : 1100;
+  botT = setTimeout(() => {
+    if (!S || !S.game) return;
+    for (const i of seats3) { if (!S.seats[i].bot) continue; const a = BOT[S.game](ENG[S.game].view(S.g, i), i, { seen: S.g.seen, vd: S.g.vd }); if (a && !act(i, a)) return; }
+  }, pause + rnd(500));
+}
 function push() {
+  if (S.g) S.g.bots = S.seats.map(s => s.bot ? 1 : 0);
+  botTick();
   if (mode === 'demo') { setV(viewFor(look)); return; }
-  store.set('last', { host: 1, code: roomCode, S, at: Date.now() });
+  if (mode === 'solo') { store.set('last', { ver: 2, host: 2, code: '', S, at: Date.now() }); setV(viewFor(0)); return; }
+  store.set('last', { ver: 2, host: 1, code: roomCode, S, at: Date.now() });
   S.seats.forEach((s, i) => { if (i && T) T.send(s.id, { t: 'v', v: viewFor(i) }); });
   setV(viewFor(0));
 }
 function setV(v) {
   const key = x => x && [x.game, x.me, x.v && x.v.phase, x.v && x.v.turn].join(); if (!V || key(V) !== key(v)) ui = {};
-  const scroll = !V || V.game !== v.game; V = v; busy = 0; render(); if (scroll) scrollTo(0, 0);
+  const scroll = !V || V.game !== v.game, sd = soundFor(V, v); V = v; busy = 0; if (TU && scroll && v.game) { clearTimeout(tuT); TU = null; toast('ゲームが始まりました'); } if (!TU) { render(); snd(sd); } if (scroll && !TU) scrollTo(0, 0);
 }
 function act(i, a) {
   if (!a || typeof a !== 'object') return;
+  if (a.t === 'cpu') {
+    if (S.game) return;
+    if (a.on) ['CPUソラ', 'CPUモモ'].forEach((n, k) => { if (S.seats.length < N && !S.seats.some(s => s.n === n)) S.seats.push({ id: 'cpu' + k, n, on: 1, bot: 1 }); }); else S.seats = S.seats.filter(s => !s.id.startsWith('cpu'));
+    push(); return;
+  }
+  if (a.t === 'sub') { const s = S.seats[a.p]; if (!s || s.on) return; s.bot = 1; push(); return; }
+  if (Number.isInteger(a.q) && S.game === 'meter' && S.seats[a.q]) { if (!S.seats[a.q].bot) return 'その札は本人が出します'; i = a.q; }
   if (a.t === 'start') { if (S.seats.length < N) return '3人そろってから始めます'; if (S.game) return; if (!ENG[a.game]) return; S.game = a.game; S.g = ENG[a.game].init(S.old && S.old[a.game], {}); }
   else if (a.t === 'quit') { if (S.game === 'crew') S.old = { ...S.old, crew: { lv: S.g.lv, tries: 0 } }; S.game = null; S.g = null; }
   else if (!S.game) return;
@@ -603,24 +930,28 @@ function act(i, a) {
 function hostRecv(id, m) {
   let i = S.seats.findIndex(s => s.id === id);
   if (m.t === 'hi') {
-    if (i < 0) { if (S.seats.length >= N) { T.send(id, { t: 'full' }); return; } S.seats.push({ id, n: String(m.n || '名無し').slice(0, 8), on: 1 }); }
-    else { S.seats[i].on = 1; S.seats[i].n = String(m.n || '名無し').slice(0, 8); }
+    if (i < 0) {
+      const seat = { id, n: String(m.n || '名無し').slice(0, 8), on: 1 }, c = S.seats.findIndex(s => s.id.startsWith('cpu'));
+      if (S.seats.length < N) S.seats.push(seat); else if (c > 0) S.seats[c] = seat;   // CPUの席は、あとから来た人に譲る（ゲーム中でも）
+      else { T.send(id, { t: 'full' }); return; }
+    }
+    else { S.seats[i].on = 1; S.seats[i].bot = 0; S.seats[i].n = String(m.n || '名無し').slice(0, 8); }
     push();
   } else if (m.t === 'a' && i > 0) { const e = act(i, m.a); if (e) T.send(id, { t: 'e', m: e }); }
 }
-const hostGone = (id, on) => { const s = S && S.seats.find(x => x.id === id); if (s && s.on !== on) { s.on = on; push(); } };
+const hostGone = (id, on) => { const s = S && S.seats.find(x => x.id === id); if (s && s.on !== on) { s.on = on; if (on) s.bot = 0; push(); } };
 function clientRecv(m) {
   conn = 'ok';
-  if (m.t === 'v') setV(m.v); else if (m.t === 'e') { busy = 0; toast(m.m); } else if (m.t === 'full') { conn = 'full'; V = null; render(); }
+  if (m.t === 'v') setV(m.v); else if (m.t === 'e') { busy = 0; snd('no'); toast(m.m); } else if (m.t === 'full') { conn = 'full'; V = null; render(); }
 }
 const setConn = c => { if (conn !== c && conn !== 'full') { conn = c; render(); } };
 function send(a) {
-  if (mode === 'demo' || mode === 'host') { const e = act(mode === 'demo' ? look : 0, a); if (e) toast(e); return; }
+  if (local1() || mode === 'host') { const e = act(mode === 'demo' ? look : 0, a); if (e) { snd('no'); toast(e); } return; }
   if (busy && Date.now() - busy < 1500) return; busy = Date.now(); T.send({ t: 'a', a });
 }
 
 // ===== 通信A：PeerJS（Webに置いたとき。スマホ同士を直接つなぐ） =====
-const PFX = 'sannintaku-v1-', POPT = window.PEER_OPT || {};
+const PFX = 'sannintaku-v2-', POPT = window.PEER_OPT || {};
 const loadPeer = () => window.Peer ? Promise.resolve() : new Promise((ok, ng) => { const s = document.createElement('script'); s.src = window.PEER_SRC || 'https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js'; s.onload = ok; s.onerror = () => ng(Error('load')); document.head.append(s); });
 function peerHost(code) {
   let peer, dead = 0; const C = {}, seen = {};
@@ -683,7 +1014,7 @@ async function roomNet(code, host, hi) {
 async function enter(host, code, old) {
   const nick = (store.get('name') || '').trim(); roomCode = code; mode = host ? 'host' : 'join'; V = null; conn = 'ok'; look = 0;
   if (host) S = old || { seats: [{ id: myId, n: nick, on: 1 }], game: null, g: null };
-  else store.set('last', { host: 0, code, at: Date.now() });
+  else store.set('last', { ver: 2, host: 0, code, at: Date.now() });
   render(); wake();
   try {
     const hi = () => ({ t: 'hi', n: nick });
@@ -691,17 +1022,21 @@ async function enter(host, code, old) {
     if (host) push();
   } catch { leave(); toast(IN_CLAUDE ? 'この画面では3台をつなげません。1台で試すか、Web版を使ってください' : '通信の準備ができません。ネット接続を確かめてください'); }
 }
-function leave() { if (T) T.close(); T = null; S = null; V = null; mode = 'home'; store.set('last', null); $('demo').innerHTML = ''; home(); scrollTo(0, 0); }
+function leave() { clearTimeout(botT); TU = null; if (T) T.close(); T = null; S = null; V = null; mode = 'home'; store.set('last', null); $('demo').innerHTML = ''; home(); scrollTo(0, 0); }
 let lock; async function wake() { try { if (mode !== 'home' && document.visibilityState === 'visible') lock = await navigator.wakeLock.request('screen'); } catch { } }   // 遊んでいる間は画面を消さない
 document.addEventListener('visibilitychange', wake);
 
+function solo(s) { mode = 'solo'; look = 0; conn = 'ok'; V = null; S = s; push(); wake(); }
 function local(u) {
   if (u.dlg) return dialog(u.dlg); if (u.close) return $('dlg').close();
   if (u.leave) { $('dlg').close(); return leave(); }
-  if (u.start) return send({ t: 'start', game: u.start });
+  if (u.start) { $('dlg').close(); return send({ t: 'start', game: u.start }); }
   if (u.look != null) { look = u.look; push(); return; }
+  if (u.tut) return tutStart(u.tut);
+  if (u.mute) { muted = !muted; store.set('mute', muted); unlock(); snd('good'); return mode === 'home' ? home() : render(); }
+  if (u.solo) { const nk = $('nick').value.trim(); if (nk) store.set('name', nk); solo({ seats: [{ id: myId, n: nk || 'あなた', on: 1 }, { id: 'cpu0', n: 'CPUソラ', on: 1, bot: 1 }, { id: 'cpu1', n: 'CPUモモ', on: 1, bot: 1 }], game: null, g: null }); return; }
   if (u.demo) { mode = 'demo'; look = 0; conn = 'ok'; S = { seats: ['Aさん', 'Bさん', 'Cさん'].map((n, i) => ({ id: 'd' + i, n, on: 1 })), game: null, g: null }; push(); return; }
-  if (u.resume) { const o = store.get('last'); return enter(!!o.host, o.code, o.S); }
+  if (u.resume) { const o = store.get('last'); if (o.host === 2) return solo(o.S); return enter(!!o.host, o.code, o.S); }
   if (u.share) { const url = location.href.split('#')[0] + '#' + roomCode, copy = () => navigator.clipboard.writeText(url).then(() => toast('リンクをコピーしました'), () => toast('コピーできませんでした。番号を伝えてください')); return navigator.share ? navigator.share({ title: '三人卓', text: `三人卓 部屋番号 ${roomCode}`, url }).catch(e => { if (e.name !== 'AbortError') copy(); }) : copy(); }
   if (u.host || u.join) {
     if (!$('nick').value.trim()) { $('nick').focus(); return toast('名前を入れてください'); } store.set('name', $('nick').value.trim());
@@ -712,7 +1047,9 @@ function local(u) {
   Object.assign(ui, u); render();
 }
 document.addEventListener('click', e => {
-  const b = e.target.closest('[data-a],[data-u]'); if (!b || b.disabled) return;
+  unlock(); const b = e.target.closest('[data-a],[data-u],[data-t]'); if (!b || b.disabled) return;
+  if (TU) return tutClick(b);
+  if (b.dataset.u && !JSON.parse(b.dataset.u).mute) snd('tap');
   if (b.dataset.u) return local(JSON.parse(b.dataset.u));
   if ($('dlg').open) $('dlg').close(); send(JSON.parse(b.dataset.a));
 });
